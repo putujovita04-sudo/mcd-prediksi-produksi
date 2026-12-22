@@ -42,6 +42,7 @@ from ml.predictor import (
     HARI_VALID,
     NAMA_MENU_VALID,
     SHIFT_VALID,
+    ModelGagalDimuatError,
     hitung_rekomendasi_masak,
     muat_model,
     prediksi_produksi,
@@ -275,6 +276,27 @@ class UjiPrediksiAI(unittest.TestCase):
     def test_model_pkl_dapat_dimuat(self):
         self.assertTrue(MODEL_PATH.exists(), f"Berkas model tidak ditemukan: {MODEL_PATH}")
         self.assertTrue(hasattr(self.model, "predict"), "Model harus memiliki metode predict().")
+
+    def test_model_gagal_dimuat_memberi_pesan_bahasa_indonesia(self):
+        with tempfile.TemporaryDirectory() as folder:
+            berkas_rusak = Path(folder) / "model_rusak.pkl"
+            berkas_rusak.write_bytes(b"bukan berkas model yang valid")
+            with self.assertRaises(ModelGagalDimuatError) as konteks:
+                muat_model(str(berkas_rusak))
+            pesan = str(konteks.exception)
+            self.assertIn("Model prediksi gagal dimuat", pesan)
+            self.assertIn("scikit-learn", pesan)
+            self.assertIn("train_model.py", pesan)
+
+            with self.assertRaises(ModelGagalDimuatError) as konteks:
+                muat_model(str(Path(folder) / "model_tidak_ada.pkl"))
+            self.assertIn("Model prediksi tidak ditemukan", str(konteks.exception))
+
+            # Pemanggil tingkat tinggi juga menerima error yang sama, bukan crash mentah.
+            with self.assertRaises(ModelGagalDimuatError):
+                prediksi_produksi(
+                    "Burger Daging", "Sabtu", "Siang", "Cerah", 1, model_path=str(berkas_rusak)
+                )
 
     def test_semua_kombinasi_menghasilkan_porsi_non_negatif_dan_risiko_valid(self):
         jumlah_kombinasi = 0

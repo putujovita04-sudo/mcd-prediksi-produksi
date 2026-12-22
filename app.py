@@ -29,6 +29,7 @@ from ml.predictor import (
     HARI_VALID,
     NAMA_MENU_VALID,
     SHIFT_VALID,
+    ModelGagalDimuatError,
     prediksi_produksi,
 )
 
@@ -1363,7 +1364,7 @@ def render_halaman_staf(pengguna: dict) -> None:
         with kolom_ai:
             try:
                 hasil_ai = prediksi_produksi(menu_nama, hari, shift, cuaca, ada_promo)
-            except (ValueError, FileNotFoundError) as exc:
+            except (ValueError, ModelGagalDimuatError) as exc:
                 st.markdown(
                     html_kosong(
                         "Target masak AI belum tersedia",
@@ -1635,7 +1636,7 @@ def render_prediksi_manajer(menus: list[dict]) -> None:
                 st.session_state["prediksi_hasil"] = prediksi_produksi(
                     menu_default, "Sabtu", "Siang", "Cerah", True
                 )
-            except (ValueError, FileNotFoundError) as exc:
+            except (ValueError, ModelGagalDimuatError) as exc:
                 st.session_state["prediksi_galat"] = str(exc)
 
     kolom_input, kolom_hasil = st.columns([1, 1.38], gap="large")
@@ -1689,7 +1690,7 @@ def render_prediksi_manajer(menus: list[dict]) -> None:
                                 nama_menu, hari, shift, cuaca, ada_promo
                             )
                             st.session_state.pop("prediksi_galat", None)
-                        except (ValueError, FileNotFoundError) as exc:
+                        except (ValueError, ModelGagalDimuatError) as exc:
                             st.session_state["prediksi_galat"] = str(exc)
                             st.session_state.pop("prediksi_hasil", None)
             st.markdown(

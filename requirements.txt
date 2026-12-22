@@ -1,6 +1,6 @@
 # Kebutuhan pustaka Python untuk Sistem Prediksi Produksi & Pengurangan Sisa Makanan McDonald's
 streamlit
-scikit-learn
+scikit-learn==1.6.1
 pandas
 numpy
 plotly

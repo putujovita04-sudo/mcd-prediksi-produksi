@@ -50,15 +50,37 @@ BATAS_RISIKO_RENDAH = 0.95
 BATAS_RISIKO_SEDANG = 0.80
 
 
+class ModelGagalDimuatError(RuntimeError):
+    """Dilempar bila berkas model prediksi tidak ditemukan, rusak, atau tidak kompatibel.
+
+    Aplikasi menangkap exception ini untuk menampilkan pesan yang dapat
+    ditindaklanjuti dalam Bahasa Indonesia tanpa menghentikan halaman.
+    """
+
+
 @lru_cache(maxsize=1)
 def muat_model(model_path: str | None = None):
-    """Memuat model dari disk sekali saja (di-cache), lalu mengembalikannya."""
+    """Memuat model dari disk sekali saja (di-cache), lalu mengembalikannya.
+
+    Bila model tidak ditemukan atau gagal dibaca (misalnya karena perbedaan
+    versi scikit-learn), raise ``ModelGagalDimuatError`` dengan pesan Bahasa
+    Indonesia yang jelas agar pemanggil dapat menampilkannya ke pengguna.
+    """
     path = Path(model_path) if model_path is not None else MODEL_PATH
     if not path.exists():
-        raise FileNotFoundError(
-            f"Model tidak ditemukan di {path}. Jalankan 'python ml/train_model.py' terlebih dahulu."
+        raise ModelGagalDimuatError(
+            f"Model prediksi tidak ditemukan di {path}. Pastikan berkas ml/model.pkl "
+            "tersedia di proyek, atau jalankan 'python ml/train_model.py' untuk melatih ulang model."
         )
-    return joblib.load(path)
+    try:
+        return joblib.load(path)
+    except Exception as exc:
+        raise ModelGagalDimuatError(
+            f"Model prediksi gagal dimuat dari {path}. Berkas model kemungkinan rusak atau dibuat "
+            "dengan versi scikit-learn yang tidak cocok (gunakan scikit-learn==1.6.1). "
+            f"Detail teknis: {type(exc).__name__}: {exc}. "
+            "Jalankan ulang 'python ml/train_model.py' untuk melatih ulang model."
+        ) from exc
 
 
 def _validasi_input(
@@ -112,7 +134,15 @@ def prediksi_terjual(
             }
         ]
     )
-    prediksi = float(model.predict(fitur)[0])
+    try:
+        prediksi = float(model.predict(fitur)[0])
+    except Exception as exc:
+        raise ModelGagalDimuatError(
+            "Model prediksi tidak dapat menjalankan prediksi. Berkas model kemungkinan dibuat "
+            "dengan versi scikit-learn yang tidak cocok (gunakan scikit-learn==1.6.1). "
+            f"Detail teknis: {type(exc).__name__}: {exc}. "
+            "Jalankan ulang 'python ml/train_model.py' untuk melatih ulang model."
+        ) from exc
     return max(0, int(round(prediksi)))
 
 
@@ -158,7 +188,17 @@ def rata_rata_permintaan_menu(nama_menu: str, model_path: str | None = None) -> 
         for promo in (0, 1)
     ]
     fitur = pd.DataFrame(daftar_kondisi)
-    prediksi_semua = muat_model(model_path).predict(fitur)
+    try:
+        prediksi_semua = muat_model(model_path).predict(fitur)
+    except ModelGagalDimuatError:
+        raise
+    except Exception as exc:
+        raise ModelGagalDimuatError(
+            "Model prediksi tidak dapat menghitung rata-rata permintaan menu. Berkas model "
+            "kemungkinan dibuat dengan versi scikit-learn yang tidak cocok (gunakan scikit-learn==1.6.1). "
+            f"Detail teknis: {type(exc).__name__}: {exc}. "
+            "Jalankan ulang 'python ml/train_model.py' untuk melatih ulang model."
+        ) from exc
     return float(prediksi_semua.mean())
 
 
