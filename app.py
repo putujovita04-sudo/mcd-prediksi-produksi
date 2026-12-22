@@ -43,11 +43,12 @@ WARNA = {
     "merah": "#DA291C",
     "merah_teks": "#A61E13",
     "kuning": "#FFC72C",
-    "tinta": "#1E1B18",
-    "tinta_2": "#55504A",
-    "tinta_3": "#6E675F",
-    "garis": "#E3DFD7",
-    "kertas": "#F5F4F0",
+    "abu": "#374151",
+    "tinta": "#111827",
+    "tinta_2": "#4B5563",
+    "tinta_3": "#6B7280",
+    "garis": "#E5E7EB",
+    "kertas": "#F8F9FA",
     "permukaan": "#FFFFFF",
 }
 
@@ -57,6 +58,30 @@ NAV_MANAJER = (
     ("menu", "Kelola Menu"),
     ("evaluasi", "Evaluasi Model AI"),
 )
+
+NAV_STAF = (
+    ("catat", "Catat Penjualan"),
+    ("riwayat", "Riwayat & Koreksi"),
+)
+
+JUDUL_MANAJER = {
+    "dasbor": (
+        "Dasbor Produksi Gerai",
+        "Pantau sisa makanan dan kerugian, hitung target masak dengan AI, kelola daftar menu, serta tinjau akurasi model.",
+    ),
+    "prediksi": (
+        "Prediksi Produksi AI",
+        "Simulasikan permintaan penjualan per shift untuk mendapatkan target masak optimal dan saran tindakan.",
+    ),
+    "menu": (
+        "Kelola Menu",
+        "Atur daftar menu, biaya bahan per porsi, dan harga jual yang dipakai untuk menghitung estimasi kerugian.",
+    ),
+    "evaluasi": (
+        "Evaluasi Model AI",
+        "Tinjau akurasi model RandomForestRegressor berdasarkan data uji yang tidak dipakai saat pelatihan.",
+    ),
+}
 KELAS_RISIKO = {"Rendah": "rendah", "Sedang": "sedang", "Tinggi": "tinggi"}
 LABEL_PERAN = {"staf": "Staf Dapur", "manajer": "Manajer Gerai"}
 
@@ -75,21 +100,23 @@ CSS = """
   --space-3xs: 0.25rem; --space-2xs: 0.5rem; --space-xs: 0.75rem; --space-s: 1rem;
   --space-m: 1.5rem; --space-l: 2rem; --space-xl: 3rem; --space-2xl: 4rem;
 
-  /* WARNA — netral hangat + satu aksen merah, kuning sebagai sorotan */
-  --kertas: #F5F4F0; --permukaan: #FFFFFF; --garis: #E3DFD7;
-  --tinta: #1E1B18; --tinta-2: #55504A; --tinta-3: #6E675F;
-  --merah: #DA291C; --merah-hover: #B92116; --merah-teks: #A61E13;
-  --merah-muda: #FDEEEB; --kuning: #FFC72C; --kuning-hover: #EDB71C;
-  --kuning-muda: #FFF5D6;
-  --hijau: #17613A; --hijau-muda: #E7F3EB;
-  --amber-teks: #7A4A00; --amber-muda: #FFF3D1;
+  /* WARNA — netral sejuk + merah McDonald's, kuning emas sebagai sorotan */
+  --kertas: #F8F9FA; --permukaan: #FFFFFF; --garis: #E5E7EB; --garis-kuat: #D1D5DB;
+  --tinta: #111827; --tinta-2: #4B5563; --tinta-3: #6B7280;
+  --merah: #DA291C; --merah-hover: #B82016; --merah-teks: #A61E13;
+  --merah-muda: #FDEEEB; --kuning: #FFC72C; --kuning-hover: #EDB71C; --kuning-muda: #FFF8E1;
+  --hijau: #166534; --hijau-muda: #E7F3EB; --hijau-garis: #B7DCC4;
+  --merah-garis: #F0C4BE;
+  --amber-teks: #7A4A00; --amber-muda: #FFF3D1; --amber-garis: #E8D49B;
+  --kuning-garis: #F3E4B5;
+  --abu-grafik: #374151;
   --cincin: rgba(218, 41, 28, 0.16);
   --putih-garis: rgba(255, 255, 255, 0.28);
 
-  /* BENTUK — satu radius, dua bayangan */
+  /* BENTUK — satu radius, dua bayangan halus */
   --radius: 14px;
-  --shadow-1: 0 1px 2px rgba(30, 27, 24, 0.06), 0 4px 12px rgba(30, 27, 24, 0.04);
-  --shadow-2: 0 2px 4px rgba(30, 27, 24, 0.06), 0 18px 40px rgba(30, 27, 24, 0.10);
+  --shadow-1: 0 1px 2px rgba(17, 24, 39, 0.04), 0 1px 3px rgba(17, 24, 39, 0.06);
+  --shadow-2: 0 4px 6px rgba(17, 24, 39, 0.04), 0 12px 28px rgba(17, 24, 39, 0.08);
 
   /* GERAK — tiga durasi, dua easing */
   --dur-fast: 120ms; --dur: 200ms; --dur-slow: 360ms;
@@ -104,29 +131,103 @@ html, body { background: var(--kertas); }
 }
 .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp .font-display { font-family: var(--font-display) !important; }
 .stApp [data-testid="stIconMaterial"], .stApp .material-symbols-rounded { font-family: "Material Symbols Rounded" !important; }
-[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecoration"],
-[data-testid="stStatusWidget"], footer { display: none !important; }
-.block-container { max-width: 1180px; padding: var(--space-m) var(--space-l) var(--space-2xl); }
+[data-testid="stHeaderActionElements"] { display: none !important; }
+[data-testid="stHeader"] { display: block !important; background: transparent !important; height: 0 !important; pointer-events: none; }
+[data-testid="stToolbar"] { display: flex !important; background: transparent !important; padding: 0 !important; pointer-events: auto; }
+[data-testid="stToolbarActions"], [data-testid="stAppDeployButton"], [data-testid="stMainMenu"],
+[data-testid="stDecoration"], [data-testid="stStatusWidget"], footer { display: none !important; }
+/* Tombol buka sidebar saat sidebar diciutkan (terutama di ponsel) tetap tampil dan mudah disentuh */
+[data-testid="stExpandSidebarButton"] {
+  display: inline-flex !important; align-items: center; justify-content: center; gap: var(--space-3xs);
+  width: auto !important; min-width: 44px !important; height: 40px !important;
+  margin: var(--space-2xs) 0 0 var(--space-xs); padding: 0 var(--space-s) !important;
+  border: 1px solid var(--garis) !important; border-radius: var(--radius) !important;
+  background: var(--permukaan) !important; color: var(--tinta) !important;
+  box-shadow: var(--shadow-1) !important; cursor: pointer;
+}
+[data-testid="stExpandSidebarButton"]::after { content: "Menu"; font-family: var(--font-text); font-size: var(--step--1); font-weight: 700; color: var(--tinta); }
+[data-testid="stExpandSidebarButton"] span { color: var(--tinta) !important; }
+[data-testid="stExpandSidebarButton"]:hover { border-color: var(--garis-kuat) !important; background: var(--kertas) !important; }
+[data-testid="stExpandSidebarButton"]:focus-visible { outline: 3px solid var(--tinta) !important; outline-offset: 2px; }
+.block-container { max-width: 1240px; padding: var(--space-xl) var(--space-xl) var(--space-2xl); }
 
 /* ---------- Tipografi & elemen HTML kustom ---------- */
 h1, h2, h3, h4 { font-family: var(--font-display) !important; font-weight: 700 !important; color: var(--tinta); letter-spacing: -0.01em; }
-.stMarkdown p { color: var(--tinta-2); line-height: 1.55; }
+.stMarkdown p { color: var(--tinta-2); line-height: 1.6; }
 .stMarkdown .eyebrow, p.eyebrow {
   margin: 0 0 var(--space-2xs) 0 !important; font-family: var(--font-text) !important;
   font-size: var(--step--1) !important; font-weight: 700 !important; letter-spacing: 0.12em;
   text-transform: uppercase; color: var(--merah-teks) !important;
 }
-.stMarkdown .page-title { margin: 0 0 var(--space-2xs) 0 !important; font-size: var(--step-4) !important; line-height: 1.05 !important; }
-.stMarkdown .page-desc { margin: 0 !important; max-width: 68ch; font-size: var(--step-0) !important; color: var(--tinta-2) !important; }
+.stMarkdown .page-title { margin: 0 0 var(--space-2xs) 0 !important; font-size: var(--step-4) !important; line-height: 1.08 !important; color: var(--tinta) !important; }
+.stMarkdown .page-desc { margin: 0 !important; max-width: 68ch; font-size: var(--step-0) !important; color: var(--tinta-2) !important; line-height: 1.6 !important; }
 .stMarkdown .section-title { margin: 0 !important; font-size: var(--step-2) !important; line-height: 1.15 !important; }
-.stMarkdown .section-desc { margin: var(--space-3xs) 0 0 0 !important; font-size: var(--step--1) !important; color: var(--tinta-2) !important; }
+.stMarkdown .section-desc { margin: var(--space-3xs) 0 0 0 !important; font-size: var(--step-0) !important; color: var(--tinta-2) !important; }
 .stMarkdown .card-title { margin: 0 !important; font-size: var(--step-1) !important; line-height: 1.2 !important; }
-.stMarkdown .card-desc { margin: var(--space-2xs) 0 0 0 !important; font-size: var(--step--1) !important; color: var(--tinta-2) !important; }
-.section-head { margin: var(--space-l) 0 var(--space-s) 0; }
+.stMarkdown .card-desc { margin: var(--space-2xs) 0 0 0 !important; font-size: var(--step-0) !important; color: var(--tinta-2) !important; line-height: 1.55 !important; }
+.section-head { margin: var(--space-xl) 0 var(--space-s) 0; }
 .section-head.rapat-atas { margin-top: 0; }
 .spacer-field { height: var(--space-l); }
 .rule { height: 1px; background: var(--garis); margin: var(--space-s) 0 var(--space-m); }
-.page-head { margin: 0 0 var(--space-m) 0; }
+.page-head { margin: 0 0 var(--space-l) 0; }
+
+/* ---------- Sidebar operasional ---------- */
+[data-testid="stSidebar"] {
+  background: var(--permukaan) !important; border-right: 1px solid var(--garis);
+  width: 280px !important;
+}
+[data-testid="stSidebar"] > div:first-child { background: var(--permukaan); }
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] { padding: 0; }
+[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] { padding: var(--space-m) var(--space-m) var(--space-l); }
+[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button { color: var(--tinta-2); }
+.sidebar-brand { display: flex; align-items: center; gap: var(--space-xs); }
+.sidebar-brand-name { display: block; font-family: var(--font-display) !important; font-weight: 700; font-size: var(--step-1); color: var(--tinta); line-height: 1.1; }
+.sidebar-brand-sub { display: block; margin-top: var(--space-3xs); font-size: var(--step--1); color: var(--tinta-2); }
+.sidebar-rule { height: 1px; background: var(--garis); margin: var(--space-m) 0; }
+.stMarkdown .sidebar-label { margin: 0 0 var(--space-2xs) 0 !important; font-size: var(--step--1) !important; font-weight: 700 !important; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tinta-3) !important; }
+.stMarkdown .sidebar-nama { margin: 0 0 var(--space-2xs) 0 !important; font-family: var(--font-display) !important; font-weight: 700 !important; font-size: var(--step-1) !important; line-height: 1.15 !important; color: var(--tinta) !important; }
+.stMarkdown .sidebar-email { margin: var(--space-2xs) 0 0 0 !important; font-size: var(--step--1) !important; color: var(--tinta-2) !important; overflow-wrap: anywhere; }
+.role-badge {
+  display: inline-flex; align-items: center; gap: var(--space-2xs);
+  padding: var(--space-3xs) var(--space-xs); border-radius: var(--radius);
+  font-family: var(--font-text) !important; font-size: var(--step--1) !important;
+  font-weight: 700 !important; line-height: 1.3; white-space: nowrap;
+}
+.role-badge::before { content: ""; width: 7px; height: 7px; border-radius: var(--radius); background: currentColor; display: inline-block; }
+.role-badge.manajer { background: var(--merah-muda); color: var(--merah-teks); }
+.role-badge.staf { background: var(--kuning-muda); color: var(--amber-teks); }
+.st-key-sidebar_nav [data-testid="stVerticalBlock"] { gap: var(--space-2xs) !important; }
+[data-testid="stSidebar"] .stButton { margin: 0; }
+[data-testid="stSidebar"] .stButton > button {
+  justify-content: flex-start; text-align: left; min-height: 44px;
+  background: transparent !important; border: 1px solid transparent !important;
+  color: var(--tinta-2) !important; font-weight: 600 !important;
+  padding: var(--space-2xs) var(--space-s) !important; border-radius: var(--radius) !important;
+  box-shadow: none !important;
+}
+[data-testid="stSidebar"] .stButton > button p { text-align: left; font-weight: 600 !important; }
+[data-testid="stSidebar"] .stButton > button [data-testid="stMarkdownContainer"] { flex: 1; text-align: left; }
+[data-testid="stSidebar"] .stButton > button:hover {
+  background: var(--kertas) !important; color: var(--tinta) !important; border-color: var(--garis) !important;
+}
+[data-testid="stSidebar"] .stButton > button:active { transform: translateY(1px); }
+[data-testid="stSidebar"] .stButton > button:focus-visible { outline: 3px solid var(--tinta) !important; outline-offset: 2px !important; }
+[data-testid="stSidebar"] [class*="st-key-nav_aktif_"] button {
+  background: var(--merah-muda) !important; color: var(--merah-teks) !important;
+  border-color: transparent !important; box-shadow: inset 3px 0 0 var(--merah) !important;
+}
+[data-testid="stSidebar"] [class*="st-key-nav_aktif_"] button:hover {
+  background: var(--merah-muda) !important; color: var(--merah-teks) !important; border-color: transparent !important;
+}
+.st-key-sidebar_keluar { margin-top: var(--space-s); }
+[data-testid="stSidebar"] .st-key-tombol_keluar button {
+  justify-content: center; text-align: center; background: var(--permukaan) !important;
+  border: 1px solid var(--garis) !important; color: var(--tinta) !important;
+}
+[data-testid="stSidebar"] .st-key-tombol_keluar button:hover {
+  background: var(--merah-muda) !important; border-color: var(--merah) !important; color: var(--merah-teks) !important;
+}
+[data-testid="stSidebar"] .st-key-tombol_keluar button p { text-align: center; }
 
 /* ---------- Kartu (st.container border=True dengan key "kartu_...") ---------- */
 [class*="st-key-kartu_"] {
@@ -135,6 +236,7 @@ h1, h2, h3, h4 { font-family: var(--font-display) !important; font-weight: 700 !
   box-shadow: var(--shadow-1); gap: var(--space-s) !important;
 }
 [class*="st-key-kartu_"] [data-testid="stHorizontalBlock"] { gap: var(--space-s) !important; }
+[class*="st-key-kartu_"] [data-testid="stForm"] { margin-top: var(--space-2xs); }
 
 /* ---------- Tombol: semua state ---------- */
 .stButton > button, .stFormSubmitButton > button, [data-testid="stDownloadButton"] > button {
@@ -147,7 +249,7 @@ h1, h2, h3, h4 { font-family: var(--font-display) !important; font-weight: 700 !
               border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease),
               box-shadow var(--dur-fast) var(--ease);
 }
-.stButton > button:hover, .stFormSubmitButton > button:hover { border-color: var(--tinta) !important; background: var(--kertas) !important; }
+.stButton > button:hover, .stFormSubmitButton > button:hover { border-color: var(--garis-kuat) !important; background: var(--kertas) !important; }
 .stButton > button:active, .stFormSubmitButton > button:active { transform: translateY(1px); }
 .stButton > button:focus-visible, .stFormSubmitButton > button:focus-visible { outline: 3px solid var(--tinta) !important; outline-offset: 2px !important; }
 .stButton > button:disabled, .stFormSubmitButton > button:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -163,12 +265,14 @@ h1, h2, h3, h4 { font-family: var(--font-display) !important; font-weight: 700 !
 }
 .stButton > button[kind="primary"]:focus-visible, .stFormSubmitButton > button[kind="primary"]:focus-visible,
 .stFormSubmitButton > button[kind="primaryFormSubmit"]:focus-visible { outline-color: var(--tinta) !important; }
+.stButton > button[kind="primary"]:active, .stFormSubmitButton > button[kind="primaryFormSubmit"]:active,
+[data-testid="stBaseButton-primaryFormSubmit"]:active { background: var(--merah-hover) !important; }
 
-/* Tombol hapus menu (berdasarkan key widget) */
+/* Tombol hapus data (berdasarkan key widget) */
 .st-key-tombol_hapus_log button, .st-key-hapus_menu_btn button {
   background: var(--merah-muda) !important; border-color: var(--merah) !important; color: var(--merah-teks) !important;
 }
-.st-key-tombol_hapus_log button:hover, .st-key-hapus_menu_btn button:hover { background: var(--merah) !important; color: var(--permukaan) !important; }
+.st-key-tombol_hapus_log button:hover, .st-key-hapus_menu_btn button:hover { background: var(--merah) !important; border-color: var(--merah) !important; color: var(--permukaan) !important; }
 
 /* ---------- Input & label ---------- */
 [data-baseweb="input"], [data-baseweb="textarea"], [data-baseweb="select"] > div:first-child {
@@ -181,6 +285,8 @@ h1, h2, h3, h4 { font-family: var(--font-display) !important; font-weight: 700 !
   min-height: 44px; font-family: var(--font-text) !important; color: var(--tinta) !important;
 }
 [data-baseweb="select"] { font-family: var(--font-text) !important; }
+[data-testid="stTextInput"] input::placeholder, [data-testid="stNumberInput"] input::placeholder,
+[data-baseweb="input"] input::placeholder { color: var(--tinta-3) !important; opacity: 1 !important; }
 [data-baseweb="select"] > div { min-height: 44px; }
 /* Tombol naik/turun bawaan Streamlit tidak memiliki nama aksesibel dan terlalu kecil untuk sentuh;
    nilai tetap dapat diketik atau diubah dengan tombol panah pada papan ketik. */
@@ -203,31 +309,6 @@ h1, h2, h3, h4 { font-family: var(--font-display) !important; font-weight: 700 !
 /* Matikan redup bawaan Streamlit (opacity 0.6) agar teks keterangan tetap memenuhi kontras AA */
 [data-testid="stCaptionContainer"] { opacity: 1 !important; }
 
-/* ---------- Navigasi menu manajer (tombol tab berkunci "nav_") ---------- */
-.st-key-nav_manajer [data-testid="stHorizontalBlock"] {
-  gap: 0 !important; border-bottom: 1px solid var(--garis); flex-wrap: nowrap !important;
-}
-.st-key-nav_manajer .stButton { width: 100%; }
-.st-key-nav_manajer button {
-  background: transparent !important; border: none !important;
-  border-bottom: 3px solid transparent !important; border-radius: 0 !important;
-  color: var(--tinta-2) !important; min-height: 46px; width: 100%;
-  padding: var(--space-2xs) var(--space-s) !important; box-shadow: none !important;
-  font-family: var(--font-text) !important; font-size: var(--step-0) !important;
-  font-weight: 600 !important; white-space: nowrap;
-}
-.st-key-nav_manajer button:hover {
-  background: var(--kertas) !important; color: var(--tinta) !important;
-  border-bottom-color: var(--garis) !important;
-}
-.st-key-nav_manajer [class*="st-key-nav_aktif_"] button {
-  color: var(--tinta) !important; border-bottom-color: var(--merah) !important;
-}
-.st-key-nav_manajer [class*="st-key-nav_aktif_"] button:hover {
-  background: transparent !important; border-bottom-color: var(--merah) !important;
-}
-.st-key-nav_manajer button:focus-visible { outline: 3px solid var(--tinta) !important; outline-offset: -3px !important; }
-
 /* ---------- Expander, alert, dataframe ---------- */
 [data-testid="stExpander"] details { border: 1px solid var(--garis) !important; border-radius: var(--radius) !important; background: var(--permukaan); box-shadow: var(--shadow-1); overflow: hidden; }
 [data-testid="stExpander"] summary { font-family: var(--font-text) !important; font-weight: 600; color: var(--tinta); padding: var(--space-s) var(--space-m) !important; min-height: 44px; }
@@ -237,76 +318,66 @@ h1, h2, h3, h4 { font-family: var(--font-display) !important; font-weight: 700 !
 [data-testid="stAlert"] [data-testid="stAlertContainer"] div,
 [data-testid="stAlert"] p { font-family: var(--font-text) !important; }
 [data-testid="stAlert"] [data-testid="stAlertContainer"] { border-radius: var(--radius) !important; border: 1px solid var(--garis); padding: var(--space-xs) var(--space-s) !important; }
-[data-testid="stAlert"] p { font-size: var(--step-0) !important; color: inherit !important; }
+[data-testid="stAlert"] p { font-size: var(--step-0) !important; color: inherit !important; line-height: 1.55 !important; }
 /* Warna status memakai token yang sudah lolos uji kontras (bukan hijau/merah bawaan Streamlit) */
 [data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]) [data-testid="stAlertContainer"] {
-  background-color: var(--hijau-muda) !important; color: var(--hijau) !important; border-color: #BBD9C6 !important;
+  background-color: var(--hijau-muda) !important; color: var(--hijau) !important; border-color: var(--hijau-garis) !important;
 }
 [data-testid="stAlert"]:has([data-testid="stAlertContentError"]) [data-testid="stAlertContainer"] {
-  background-color: var(--merah-muda) !important; color: var(--merah-teks) !important; border-color: #F0C4BE !important;
+  background-color: var(--merah-muda) !important; color: var(--merah-teks) !important; border-color: var(--merah-garis) !important;
 }
 [data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) [data-testid="stAlertContainer"] {
-  background-color: var(--amber-muda) !important; color: var(--amber-teks) !important; border-color: #E8D49B !important;
+  background-color: var(--amber-muda) !important; color: var(--amber-teks) !important; border-color: var(--amber-garis) !important;
 }
 [data-testid="stAlert"]:has([data-testid="stAlertContentInfo"]) [data-testid="stAlertContainer"] {
   background-color: var(--kertas) !important; color: var(--tinta) !important; border-color: var(--garis) !important;
 }
-[data-testid="stDataFrame"] { border: 1px solid var(--garis); border-radius: var(--radius); overflow: hidden; background: var(--permukaan); }
+[data-testid="stDataFrame"] { border: 1px solid var(--garis); border-radius: var(--radius); overflow: hidden; background: var(--permukaan); width: 100% !important; }
 
-/* ---------- Header aplikasi ---------- */
-.topbar { display: flex; align-items: center; gap: var(--space-xs); }
+/* ---------- Merek ---------- */
 .brand-mark {
   width: 44px; height: 44px; flex: 0 0 44px; border-radius: var(--radius); background: var(--merah);
   color: var(--kuning); font-family: var(--font-display) !important; font-weight: 700;
   font-size: var(--step-2); display: flex; align-items: center; justify-content: center; line-height: 1;
 }
-.brand-name { display: block; font-family: var(--font-display) !important; font-weight: 700; font-size: var(--step-1); color: var(--tinta); line-height: 1.1; }
-.brand-sub { display: block; font-size: var(--step--1); color: var(--tinta-3); }
-.user-block { text-align: right; line-height: 1.3; }
-.user-name { display: block; font-weight: 600; font-size: var(--step-0); color: var(--tinta); }
-.user-role { display: block; font-size: var(--step--1); color: var(--tinta-2); }
 
 /* ---------- Halaman masuk ---------- */
-.st-key-login_layout { padding-top: var(--space-l); }
-.st-key-login_layout [data-testid="stHorizontalBlock"] { align-items: stretch; }
-.login-hero {
-  background: var(--merah); color: var(--permukaan); border-radius: var(--radius);
-  padding: var(--space-xl); min-height: 530px; display: flex; flex-direction: column;
-  justify-content: space-between; gap: var(--space-xl); box-shadow: var(--shadow-1);
+.st-key-login_layout { max-width: 440px; margin: 0 auto; padding-top: clamp(var(--space-m), 5vh, var(--space-xl)); padding-bottom: var(--space-l); }
+.st-key-login_card {
+  background: var(--permukaan); border: 1px solid var(--garis); border-top: 4px solid var(--merah);
+  border-radius: var(--radius); padding: var(--space-m); box-shadow: var(--shadow-2);
 }
-.login-merek { margin: 0 0 var(--space-l) 0 !important; font-size: var(--step--1) !important; font-weight: 700 !important; letter-spacing: 0.14em; text-transform: uppercase; color: var(--permukaan) !important; }
-.stMarkdown .login-monogram { margin: 0 0 var(--space-xs) 0 !important; font-family: var(--font-display) !important; font-weight: 700 !important; font-size: clamp(4.5rem, 9vw, 8rem) !important; line-height: 0.82 !important; color: var(--kuning) !important; }
-.login-judul { margin: 0 0 var(--space-s) 0 !important; font-size: clamp(var(--step-4), 4.2vw, var(--step-5)) !important; line-height: 1.02 !important; color: var(--permukaan) !important; }
-.login-desc { margin: 0 !important; max-width: 38ch; font-size: var(--step-0) !important; line-height: 1.6 !important; color: var(--permukaan) !important; }
-.login-meta { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-s); padding-top: var(--space-s); border-top: 1px solid var(--putih-garis); font-size: var(--step--1); font-weight: 600; color: var(--permukaan); }
-.login-meta span { white-space: nowrap; }
-.login-meta span + span::before { content: "·"; margin-right: var(--space-s); color: var(--kuning); }
-.st-key-login_card { background: var(--permukaan); border: 1px solid var(--garis); border-radius: var(--radius); padding: var(--space-l); box-shadow: var(--shadow-2); }
 .st-key-login_card [data-testid="stVerticalBlock"] { gap: var(--space-2xs); }
+.login-brand { display: flex; align-items: center; gap: var(--space-xs); margin-bottom: var(--space-s); }
+.login-brand .brand-mark { width: 40px; height: 40px; flex: 0 0 40px; font-size: var(--step-1); }
+.login-brand-text { font-size: var(--step--1); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tinta-2); }
+.stMarkdown .login-judul { margin: 0 0 var(--space-2xs) 0 !important; font-size: var(--step-2) !important; line-height: 1.16 !important; letter-spacing: -0.01em; color: var(--tinta) !important; }
+.stMarkdown .login-desc { margin: 0 !important; font-size: var(--step--1) !important; line-height: 1.6 !important; color: var(--tinta-2) !important; }
+.login-rule { height: 1px; background: var(--garis); margin: var(--space-s) 0; }
 .st-key-login_card .eyebrow { margin-bottom: 0 !important; }
-.login-kartu-judul { margin: 0 !important; font-size: var(--step-3) !important; line-height: 1.08 !important; }
-.st-key-login_card .card-desc { margin: 0 0 var(--space-2xs) 0 !important; }
+.login-kartu-judul { margin: 0 !important; font-size: var(--step-2) !important; line-height: 1.15 !important; }
+.st-key-login_card .card-desc { margin: 0 0 var(--space-2xs) 0 !important; font-size: var(--step--1) !important; }
 .st-key-login_card [data-testid="stForm"] { padding: 0; border: none; }
 .st-key-login_card [data-testid="stForm"] [data-testid="stVerticalBlock"] { gap: var(--space-s); }
 .st-key-login_card [data-testid="stFormSubmitButton"] { margin-top: var(--space-2xs); }
-.login-divider { height: 1px; background: var(--garis); margin: var(--space-s) 0 var(--space-2xs); }
-.login-catatan { background: var(--kuning-muda); border: 1px solid var(--kuning); border-radius: var(--radius); padding: var(--space-s); margin-top: var(--space-2xs); }
-.login-catatan p { margin: 0 !important; font-size: var(--step--1) !important; color: var(--tinta-2) !important; line-height: 1.55; }
+.login-divider { height: 1px; background: var(--garis); margin: var(--space-s) 0 var(--space-xs); }
+.login-catatan { background: var(--kuning-muda); border: 1px solid var(--kuning-garis); border-radius: var(--radius); padding: var(--space-xs) var(--space-s); margin-top: var(--space-2xs); }
+.login-catatan p { margin: 0 !important; font-size: var(--step--1) !important; color: var(--tinta-2) !important; line-height: 1.65; }
 .login-catatan strong { color: var(--tinta); font-weight: 700; }
 
 /* ---------- KPI ---------- */
 .kpi-card {
   background: var(--permukaan); border: 1px solid var(--garis); border-radius: var(--radius);
-  padding: var(--space-m); box-shadow: var(--shadow-1); height: 100%; min-height: 164px;
+  padding: var(--space-m); box-shadow: var(--shadow-1); height: 100%; min-height: 176px;
   display: flex; flex-direction: column;
 }
-.kpi-bar { width: 36px; height: 4px; border-radius: var(--radius); background: var(--merah); margin-bottom: var(--space-s); }
+.kpi-bar { width: 40px; height: 4px; border-radius: var(--radius); background: var(--merah); margin-bottom: var(--space-xs); }
 .kpi-card.kuning .kpi-bar { background: var(--kuning); }
 .stMarkdown .kpi-label { margin: 0 !important; font-size: var(--step--1) !important; font-weight: 700 !important; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-2) !important; }
-.stMarkdown .kpi-value { margin: var(--space-2xs) 0 0 0 !important; font-family: var(--font-display) !important; font-weight: 700 !important; font-size: var(--step-3) !important; line-height: 1.05 !important; color: var(--tinta) !important; }
-.stMarkdown .kpi-value.kpi-teks { font-size: var(--step-2) !important; line-height: 1.15 !important; }
-.stMarkdown .kpi-unit { font-family: var(--font-text) !important; font-size: var(--step-0) !important; font-weight: 600 !important; color: var(--tinta-2) !important; margin-left: var(--space-3xs); }
-.stMarkdown .kpi-sub { margin: auto 0 0 0 !important; padding-top: var(--space-xs); font-size: var(--step--1) !important; color: var(--tinta-2) !important; }
+.stMarkdown .kpi-value { margin: var(--space-2xs) 0 0 0 !important; font-family: var(--font-display) !important; font-weight: 700 !important; font-size: var(--step-4) !important; line-height: 1.02 !important; color: var(--tinta) !important; letter-spacing: -0.02em; }
+.stMarkdown .kpi-value.kpi-teks { font-size: var(--step-2) !important; line-height: 1.15 !important; letter-spacing: -0.01em; }
+.stMarkdown .kpi-unit { font-family: var(--font-text) !important; font-size: var(--step-0) !important; font-weight: 600 !important; color: var(--tinta-2) !important; margin-left: var(--space-3xs); letter-spacing: 0; }
+.stMarkdown .kpi-sub { margin: auto 0 0 0 !important; padding-top: var(--space-s); font-size: var(--step--1) !important; color: var(--tinta-2) !important; line-height: 1.5 !important; }
 
 /* ---------- Lencana risiko ---------- */
 .risk-badge {
@@ -335,26 +406,26 @@ h1, h2, h3, h4 { font-family: var(--font-display) !important; font-weight: 700 !
 .stMarkdown .ticket-kondisi { margin: var(--space-2xs) 0 0 0 !important; font-size: var(--step--1) !important; color: var(--tinta-2) !important; }
 .ticket-main { display: flex; align-items: flex-end; gap: var(--space-m); flex-wrap: wrap; margin-top: var(--space-s); }
 .stMarkdown .ticket-label { margin: 0 0 var(--space-3xs) 0 !important; font-size: var(--step--1) !important; font-weight: 600 !important; color: var(--tinta-2) !important; }
-.stMarkdown .ticket-angka { margin: 0 !important; font-family: var(--font-display) !important; font-weight: 700 !important; font-size: var(--step-6) !important; line-height: 0.9 !important; color: var(--tinta) !important; letter-spacing: -0.02em; }
+.stMarkdown .ticket-angka { margin: 0 !important; font-family: var(--font-display) !important; font-weight: 700 !important; font-size: var(--step-6) !important; line-height: 0.9 !important; color: var(--tinta) !important; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .ticket.kompak .ticket-angka { font-size: var(--step-5) !important; }
 .stMarkdown .ticket-satuan { font-family: var(--font-text) !important; font-size: var(--step-0) !important; font-weight: 600 !important; color: var(--tinta-2) !important; margin-left: var(--space-2xs); letter-spacing: 0; }
 .ticket-fakta { display: flex; flex-wrap: wrap; gap: var(--space-s) var(--space-m); padding-bottom: var(--space-2xs); }
 .stMarkdown .fakta-label { margin: 0 0 var(--space-3xs) 0 !important; font-size: var(--step--1) !important; color: var(--tinta-2) !important; }
-.stMarkdown .fakta-nilai { margin: 0 !important; font-family: var(--font-display) !important; font-weight: 700 !important; font-size: var(--step-1) !important; line-height: 1.1 !important; color: var(--tinta) !important; }
+.stMarkdown .fakta-nilai { margin: 0 !important; font-family: var(--font-display) !important; font-weight: 700 !important; font-size: var(--step-1) !important; line-height: 1.1 !important; color: var(--tinta) !important; font-variant-numeric: tabular-nums; }
 .ticket-perforasi { position: relative; border-top: 2px dashed var(--garis); margin: var(--space-m) calc(-1 * var(--space-l)) var(--space-m); }
 .ticket.kompak .ticket-perforasi { margin-left: calc(-1 * var(--space-m)); margin-right: calc(-1 * var(--space-m)); }
 .ticket-perforasi::before, .ticket-perforasi::after { content: ""; position: absolute; top: -10px; width: 18px; height: 18px; border-radius: var(--radius); background: var(--kertas); }
 .ticket-perforasi::before { left: -9px; }
 .ticket-perforasi::after { right: -9px; }
-.stMarkdown .ticket-peringatan { margin: 0 0 var(--space-s) 0 !important; padding: var(--space-2xs) var(--space-xs); border-radius: var(--radius); font-size: var(--step--1) !important; font-weight: 600 !important; }
+.stMarkdown .ticket-peringatan { margin: 0 0 var(--space-s) 0 !important; padding: var(--space-2xs) var(--space-xs); border-radius: var(--radius); font-size: var(--step--1) !important; font-weight: 600 !important; line-height: 1.5 !important; }
 .stMarkdown .ticket-peringatan.tinggi { background: var(--merah-muda); color: var(--merah-teks) !important; }
 .stMarkdown .ticket-peringatan.sedang { background: var(--amber-muda); color: var(--amber-teks) !important; }
-.stMarkdown .ticket-saran { margin: 0 !important; font-size: var(--step-0) !important; line-height: 1.55 !important; color: var(--tinta) !important; }
+.stMarkdown .ticket-saran { margin: 0 !important; font-size: var(--step-0) !important; line-height: 1.6 !important; color: var(--tinta) !important; }
 .stMarkdown .ticket-saran-label { display: block; margin-bottom: var(--space-3xs); font-size: var(--step--1) !important; font-weight: 700 !important; letter-spacing: 0.1em; text-transform: uppercase; color: var(--merah-teks) !important; }
 .stMarkdown .ticket-catatan { margin: var(--space-s) 0 0 0 !important; font-size: var(--step--1) !important; color: var(--tinta-3) !important; line-height: 1.5; }
 
 /* ---------- Form & kotak hitung otomatis ---------- */
-.stMarkdown .form-note { margin: var(--space-2xs) 0 0 0 !important; font-size: var(--step--1) !important; color: var(--tinta-2) !important; }
+.stMarkdown .form-note { margin: var(--space-2xs) 0 0 0 !important; font-size: var(--step--1) !important; color: var(--tinta-2) !important; line-height: 1.5; }
 .stMarkdown .form-note strong { color: var(--tinta); }
 .hitung-box {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-s);
@@ -363,49 +434,31 @@ h1, h2, h3, h4 { font-family: var(--font-display) !important; font-weight: 700 !
 }
 .hitung-box.tidak-valid { background: var(--merah-muda); border-color: var(--merah); }
 .stMarkdown .hitung-label { margin: 0 0 var(--space-3xs) 0 !important; font-size: var(--step--1) !important; font-weight: 600 !important; color: var(--tinta-2) !important; }
-.stMarkdown .hitung-nilai { margin: 0 !important; font-family: var(--font-display) !important; font-weight: 700 !important; font-size: var(--step-2) !important; line-height: 1.1 !important; color: var(--tinta) !important; }
+.stMarkdown .hitung-nilai { margin: 0 !important; font-family: var(--font-display) !important; font-weight: 700 !important; font-size: var(--step-2) !important; line-height: 1.1 !important; color: var(--tinta) !important; font-variant-numeric: tabular-nums; }
 .stMarkdown .hitung-nilai.kerugian { color: var(--merah-teks) !important; }
 .hitung-nilai span { font-family: var(--font-text) !important; font-size: var(--step--1) !important; font-weight: 600 !important; color: var(--tinta-2) !important; margin-left: var(--space-3xs); }
 
 /* ---------- Empty state ---------- */
-.empty-state { background: var(--permukaan); border: 1px dashed var(--garis); border-radius: var(--radius); padding: var(--space-l); }
+.empty-state { background: var(--permukaan); border: 1px dashed var(--garis-kuat); border-radius: var(--radius); padding: var(--space-l); }
 .stMarkdown .empty-state h3 { margin: 0 0 var(--space-2xs) 0 !important; font-size: var(--step-1) !important; }
 .stMarkdown .empty-state p { margin: 0 !important; max-width: 64ch; color: var(--tinta-2) !important; }
 
 /* ---------- Responsif (ponsel) ---------- */
 @media (max-width: 760px) {
-  .block-container { padding: var(--space-s) var(--space-s) var(--space-xl); }
+  .block-container { padding: calc(var(--space-xl) + var(--space-xs)) var(--space-s) var(--space-xl); }
+  .stApp:has(.st-key-login_layout) .block-container { padding-top: var(--space-s); }
   [data-testid="stHorizontalBlock"] { flex-wrap: wrap !important; gap: var(--space-s) !important; }
   [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { flex: 1 1 100% !important; width: 100% !important; min-width: 0 !important; }
-  .st-key-login_layout { padding-top: var(--space-s); }
-  .st-key-login_layout [data-testid="stHorizontalBlock"] { flex-direction: column-reverse; }
-  .login-hero { min-height: auto; padding: var(--space-l) var(--space-m); gap: var(--space-m); }
-  .login-judul { font-size: var(--step-4) !important; }
+  .st-key-login_layout { padding-top: var(--space-m); padding-bottom: var(--space-l); }
+  .st-key-login_card { padding: var(--space-m); }
+  .stMarkdown .login-judul { font-size: var(--step-1) !important; }
   .stMarkdown .page-title { font-size: var(--step-3) !important; }
-  .user-block { text-align: left; }
-  /* Bilah atas ponsel: merek satu baris penuh, lalu nama pengguna dan tombol Keluar berdampingan */
-  .st-key-topbar_app [data-testid="stHorizontalBlock"] { gap: var(--space-xs) var(--space-s) !important; }
-  .st-key-topbar_app [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(1) {
-    flex: 1 1 100% !important; width: 100% !important; max-width: 100% !important;
-  }
-  .st-key-topbar_app [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) {
-    flex: 1 1 0 !important; width: auto !important; max-width: none !important;
-  }
-  .st-key-topbar_app [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(3) {
-    flex: 0 0 104px !important; width: 104px !important; max-width: 104px !important;
-  }
   .ticket { padding: var(--space-m); }
   .ticket-perforasi { margin-left: calc(-1 * var(--space-m)); margin-right: calc(-1 * var(--space-m)); }
   .kpi-card { min-height: auto; }
+  .stMarkdown .kpi-value { font-size: var(--step-3) !important; }
   .stMarkdown .hitung-nilai { font-size: var(--step-1) !important; }
   .spacer-field { display: none; }
-  /* Navigasi manajer menjadi kisi 2x2 agar semua tab tetap terlihat tanpa geser */
-  .st-key-nav_manajer [data-testid="stHorizontalBlock"] { flex-wrap: wrap !important; }
-  .st-key-nav_manajer [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
-    flex: 1 1 50% !important; width: 50% !important; max-width: 50% !important;
-  }
-  .st-key-nav_manajer [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child { display: none; }
-  .st-key-nav_manajer button { padding: var(--space-2xs) var(--space-3xs) !important; font-size: var(--step--1) !important; white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
@@ -786,9 +839,16 @@ def df_riwayat_tampilan(riwayat: list[dict]) -> pd.DataFrame:
 
 
 def tampilkan_dataframe(df: pd.DataFrame, tinggi_maks: int = 440) -> None:
-    """Menampilkan DataFrame dengan tinggi menyesuaikan jumlah baris."""
-    tinggi = max(110, min(tinggi_maks, 46 + 35 * len(df)))
-    st.dataframe(df, hide_index=True, width="stretch", height=tinggi)
+    """Menampilkan DataFrame lebar penuh dan rapi.
+
+    ``width="stretch"`` adalah padanan ``use_container_width=True`` pada Streamlit 1.50.
+    """
+    if len(df) <= 5:
+        # Tabel kecil mengikuti tinggi isi agar tidak menyisakan baris kosong.
+        st.dataframe(df, hide_index=True, width="stretch")
+    else:
+        tinggi = max(110, min(tinggi_maks, 46 + 35 * len(df)))
+        st.dataframe(df, hide_index=True, width="stretch", height=tinggi)
 
 
 def hitung_ringkasan(riwayat: list[dict]) -> dict:
@@ -838,16 +898,23 @@ def gaya_grafik(fig: go.Figure, tinggi: int, margin_bawah: int = 8) -> go.Figure
     """Menerapkan gaya dasar Plotly yang konsisten dengan tema aplikasi."""
     fig.update_layout(
         height=tinggi,
-        margin=dict(l=8, r=16, t=48, b=margin_bawah),
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
+        margin=dict(l=12, r=20, t=56, b=margin_bawah),
+        paper_bgcolor=WARNA["permukaan"],
+        plot_bgcolor=WARNA["permukaan"],
         font=dict(
             family="Avenir Next, Segoe UI, Helvetica Neue, sans-serif",
             color=WARNA["tinta_2"],
             size=13,
         ),
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, title_text=""),
-        hoverlabel=dict(bgcolor=WARNA["permukaan"], bordercolor=WARNA["garis"], font_color=WARNA["tinta"]),
+        legend=dict(
+            orientation="h", yanchor="bottom", y=1.03, xanchor="left", x=0,
+            title_text="", font=dict(color=WARNA["tinta_2"], size=13),
+        ),
+        hoverlabel=dict(
+            bgcolor=WARNA["permukaan"], bordercolor=WARNA["garis"],
+            font=dict(color=WARNA["tinta"], size=13),
+        ),
+        separators=",.",
     )
     return fig
 
@@ -860,7 +927,7 @@ def grafik_dimasak_vs_terjual(per_menu: pd.DataFrame) -> go.Figure:
             name="Dimasak",
             x=per_menu["nama_menu"],
             y=per_menu["dimasak"],
-            marker_color=WARNA["merah"],
+            marker=dict(color=WARNA["merah"], cornerradius=6),
             text=per_menu["dimasak"],
             textposition="outside",
             cliponaxis=False,
@@ -872,7 +939,7 @@ def grafik_dimasak_vs_terjual(per_menu: pd.DataFrame) -> go.Figure:
             name="Terjual",
             x=per_menu["nama_menu"],
             y=per_menu["terjual"],
-            marker_color=WARNA["tinta"],
+            marker=dict(color=WARNA["abu"], cornerradius=6),
             text=per_menu["terjual"],
             textposition="outside",
             cliponaxis=False,
@@ -881,18 +948,20 @@ def grafik_dimasak_vs_terjual(per_menu: pd.DataFrame) -> go.Figure:
     )
     gaya_grafik(fig, tinggi=350, margin_bawah=14)
     nilai_maks = float(per_menu[["dimasak", "terjual"]].to_numpy().max()) if len(per_menu) else 0.0
-    fig.update_layout(barmode="group", bargap=0.3, bargroupgap=0.08)
+    fig.update_layout(barmode="group", bargap=0.32, bargroupgap=0.1)
     fig.update_traces(textfont=dict(color=WARNA["tinta"], size=12), textposition="outside")
     fig.update_xaxes(
-        showgrid=False, linecolor=WARNA["garis"], tickfont=dict(color=WARNA["tinta"]), automargin=True
+        showgrid=False, linecolor=WARNA["garis"],
+        tickfont=dict(color=WARNA["tinta_2"], size=13), automargin=True,
     )
     fig.update_yaxes(
-        title=dict(text="Porsi", font=dict(size=12), standoff=8),
+        title=dict(text="Porsi", font=dict(size=12, color=WARNA["tinta_2"]), standoff=8),
         gridcolor=WARNA["garis"],
         zeroline=False,
         rangemode="tozero",
         automargin=True,
         range=[0, nilai_maks * 1.16 + 1],
+        tickfont=dict(color=WARNA["tinta_2"], size=12),
     )
     return fig
 
@@ -900,12 +969,18 @@ def grafik_dimasak_vs_terjual(per_menu: pd.DataFrame) -> go.Figure:
 def grafik_sisa_per_menu(per_menu: pd.DataFrame) -> go.Figure:
     """Grafik batang horizontal: sisa makanan per menu, terbesar di atas."""
     urut = per_menu.sort_values("sisa", ascending=True)
+    # Menu dengan sisa terbanyak diberi sorotan kuning emas, sisanya merah brand.
+    warna_batang = (
+        [WARNA["kuning"] if i == len(urut) - 1 else WARNA["merah"] for i in range(len(urut))]
+        if len(urut)
+        else WARNA["merah"]
+    )
     fig = go.Figure(
         go.Bar(
             x=urut["sisa"],
             y=urut["nama_menu"],
             orientation="h",
-            marker_color=WARNA["merah"],
+            marker=dict(color=warna_batang, cornerradius=6),
             text=urut["sisa"],
             textposition="outside",
             cliponaxis=False,
@@ -917,14 +992,18 @@ def grafik_sisa_per_menu(per_menu: pd.DataFrame) -> go.Figure:
     fig.update_layout(showlegend=False)
     fig.update_traces(textfont=dict(color=WARNA["tinta"], size=12), textposition="outside")
     fig.update_xaxes(
-        title=dict(text="Sisa porsi", font=dict(size=12), standoff=8),
+        title=dict(text="Sisa porsi", font=dict(size=12, color=WARNA["tinta_2"]), standoff=8),
         gridcolor=WARNA["garis"],
         zeroline=False,
         rangemode="tozero",
         automargin=True,
         range=[0, nilai_maks * 1.2 + 1],
+        tickfont=dict(color=WARNA["tinta_2"], size=12),
     )
-    fig.update_yaxes(showgrid=False, automargin=True, tickfont=dict(color=WARNA["tinta"]))
+    fig.update_yaxes(
+        showgrid=False, automargin=True,
+        tickfont=dict(color=WARNA["tinta_2"], size=13),
+    )
     return fig
 
 
@@ -939,7 +1018,7 @@ def grafik_contoh_evaluasi(contoh: list[dict]) -> go.Figure:
             y=label,
             x=[c["aktual"] for c in data],
             orientation="h",
-            marker_color=WARNA["tinta"],
+            marker=dict(color=WARNA["abu"], cornerradius=5),
             hovertemplate="%{y}<br>Aktual: %{x} porsi<extra></extra>",
         )
     )
@@ -949,7 +1028,7 @@ def grafik_contoh_evaluasi(contoh: list[dict]) -> go.Figure:
             y=label,
             x=[c["prediksi"] for c in data],
             orientation="h",
-            marker_color=WARNA["merah"],
+            marker=dict(color=WARNA["merah"], cornerradius=5),
             hovertemplate="%{y}<br>Prediksi: %{x} porsi<extra></extra>",
         )
     )
@@ -957,16 +1036,20 @@ def grafik_contoh_evaluasi(contoh: list[dict]) -> go.Figure:
     nilai_maks = max(
         [float(c["aktual"]) for c in data] + [float(c["prediksi"]) for c in data] + [0.0]
     )
-    fig.update_layout(barmode="group", bargap=0.28, bargroupgap=0.08)
+    fig.update_layout(barmode="group", bargap=0.28, bargroupgap=0.1)
     fig.update_xaxes(
-        title=dict(text="Porsi", font=dict(size=12), standoff=8),
+        title=dict(text="Porsi", font=dict(size=12, color=WARNA["tinta_2"]), standoff=8),
         gridcolor=WARNA["garis"],
         zeroline=False,
         rangemode="tozero",
         automargin=True,
         range=[0, nilai_maks * 1.08 + 1],
+        tickfont=dict(color=WARNA["tinta_2"], size=12),
     )
-    fig.update_yaxes(showgrid=False, automargin=True, tickfont=dict(color=WARNA["tinta"]))
+    fig.update_yaxes(
+        showgrid=False, automargin=True,
+        tickfont=dict(color=WARNA["tinta_2"], size=12),
+    )
     return fig
 
 
@@ -986,30 +1069,55 @@ def muat_metrik() -> tuple[dict | None, str | None]:
 # ---------------------------------------------------------------------------
 # Komponen halaman
 # ---------------------------------------------------------------------------
-def render_header(pengguna: dict, eyebrow: str, judul: str, deskripsi: str) -> None:
-    """Menampilkan bilah atas (merek, pengguna, tombol keluar) dan judul halaman."""
-    with st.container(key="topbar_app"):
-        c_brand, c_user, c_keluar = st.columns(
-            [6.4, 2.1, 1.3], gap="small", vertical_alignment="center"
+def render_sidebar(pengguna: dict) -> None:
+    """Sidebar bersih: identitas akun, navigasi sesuai peran, dan tombol keluar."""
+    peran = pengguna.get("role")
+    label_peran = e(LABEL_PERAN.get(peran, peran))
+    kelas_peran = "manajer" if peran == "manajer" else "staf"
+    if peran == "manajer":
+        nav_items = NAV_MANAJER
+        kunci_state = "nav_manajer"
+        kode_bawaan = "dasbor"
+    else:
+        nav_items = NAV_STAF
+        kunci_state = "nav_staf"
+        kode_bawaan = "catat"
+    kode_valid = [kode for kode, _ in nav_items]
+    if st.session_state.get(kunci_state) not in kode_valid:
+        st.session_state[kunci_state] = kode_bawaan
+    navigasi_aktif = st.session_state[kunci_state]
+
+    with st.sidebar:
+        st.markdown(
+            '<div class="sidebar-brand"><span class="brand-mark" aria-hidden="true">M</span>'
+            '<div><span class="sidebar-brand-name">McDonald\'s</span>'
+            '<span class="sidebar-brand-sub">Prediksi Produksi</span></div></div>'
+            '<div class="sidebar-rule" role="presentation"></div>'
+            '<div class="sidebar-akun">'
+            '<p class="sidebar-label">Akun aktif</p>'
+            f'<p class="sidebar-nama">{e(pengguna["nama"])}</p>'
+            f'<span class="role-badge {kelas_peran}">{label_peran}</span>'
+            f'<p class="sidebar-email">{e(pengguna.get("email", ""))}</p>'
+            "</div>"
+            '<div class="sidebar-rule" role="presentation"></div>'
+            '<p class="sidebar-label">Navigasi</p>',
+            unsafe_allow_html=True,
         )
-        with c_brand:
-            st.markdown(
-                '<div class="topbar"><span class="brand-mark" aria-hidden="true">M</span>'
-                '<div><span class="brand-name">McDonald\'s</span>'
-                '<span class="brand-sub">Prediksi Produksi &amp; Sisa Makanan</span></div></div>',
-                unsafe_allow_html=True,
-            )
-        with c_user:
-            st.markdown(
-                f'<div class="user-block"><span class="user-name">{e(pengguna["nama"])}</span>'
-                f'<span class="user-role">{e(LABEL_PERAN.get(pengguna["role"], pengguna["role"]))}</span></div>',
-                unsafe_allow_html=True,
-            )
-        with c_keluar:
+        with st.container(key="sidebar_nav"):
+            for kode, label in nav_items:
+                kunci_nav = f"nav_aktif_{kode}" if navigasi_aktif == kode else f"nav_{kode}"
+                if st.button(label, key=kunci_nav, width="stretch"):
+                    st.session_state[kunci_state] = kode
+                    st.rerun()
+        st.markdown('<div class="sidebar-rule" role="presentation"></div>', unsafe_allow_html=True)
+        with st.container(key="sidebar_keluar"):
             if st.button("Keluar", key="tombol_keluar", width="stretch"):
                 st.session_state.clear()
                 st.rerun()
-    st.markdown('<div class="rule" role="presentation"></div>', unsafe_allow_html=True)
+
+
+def render_header(pengguna: dict, eyebrow: str, judul: str, deskripsi: str) -> None:
+    """Menampilkan judul halaman dan pesan umpan balik di area konten utama."""
     st.markdown(
         f'<div class="page-head"><p class="eyebrow">{e(eyebrow)}</p>'
         f'<h1 class="page-title">{e(judul)}</h1>'
@@ -1023,98 +1131,98 @@ def render_login() -> None:
     """Halaman masuk: memvalidasi email dan kata sandi ke tabel users."""
     tampilkan_flash()
     with st.container(key="login_layout"):
-        kolom_hero, kolom_masuk = st.columns([1.08, 1], gap="large", vertical_alignment="top")
-        with kolom_hero:
+        with st.container(key="login_card"):
             st.markdown(
-                """
-                <section class="login-hero" aria-label="Tentang aplikasi">
-                  <div>
-                    <p class="login-merek">McDonald's · Gerai Indonesia</p>
-                    <p class="login-monogram" aria-hidden="true">M</p>
-                    <h1 class="login-judul">Masak tepat,<br>sisa minim.</h1>
-                    <p class="login-desc">Sistem Prediksi Produksi &amp; Pengurangan Sisa Makanan.
-                    Catat penjualan tiap shift, lihat target masak dari AI, dan tekan kerugian bahan baku gerai.</p>
-                  </div>
-                  <div class="login-meta">
-                    <span>2 peran pengguna</span><span>4 menu standar</span><span>100% lokal</span>
-                  </div>
-                </section>
-                """,
+                '<div class="login-brand"><span class="brand-mark" aria-hidden="true">M</span>'
+                '<span class="login-brand-text">McDonald\'s · Gerai Indonesia</span></div>'
+                '<h1 class="login-judul">Sistem Prediksi Produksi &amp; Pengurangan Sisa Makanan</h1>'
+                '<p class="login-desc">Masak tepat, sisa minim. Catat penjualan tiap shift, '
+                "lihat target masak dari AI, dan tekan kerugian bahan baku gerai.</p>"
+                '<div class="login-rule" role="presentation"></div>'
+                '<p class="eyebrow">Masuk aman</p>'
+                '<h2 class="login-kartu-judul">Masuk ke akun Anda</h2>'
+                '<p class="card-desc">Gunakan email dan kata sandi yang terdaftar. '
+                "Menu yang tampil menyesuaikan peran akun Anda.</p>",
                 unsafe_allow_html=True,
             )
-        with kolom_masuk:
-            with st.container(key="login_card"):
-                st.markdown(
-                    '<p class="eyebrow">Masuk aman</p>'
-                    '<h2 class="login-kartu-judul">Masuk ke akun Anda</h2>'
-                    '<p class="card-desc">Gunakan email dan kata sandi yang terdaftar. '
-                    "Menu yang tampil menyesuaikan peran akun Anda.</p>",
-                    unsafe_allow_html=True,
+            galat = st.session_state.pop("login_error", None)
+            if galat:
+                st.error(galat)
+            with st.form(key="form_login", border=False):
+                email = st.text_input(
+                    "Email",
+                    placeholder="nama@mcdonalds.demo",
+                    autocomplete="username",
                 )
-                galat = st.session_state.pop("login_error", None)
-                if galat:
-                    st.error(galat)
-                with st.form(key="form_login", border=False):
-                    email = st.text_input(
-                        "Email",
-                        placeholder="nama@mcdonalds.demo",
-                        autocomplete="username",
-                    )
-                    kata_sandi = st.text_input(
-                        "Kata Sandi",
-                        type="password",
-                        placeholder="Masukkan kata sandi",
-                        autocomplete="current-password",
-                    )
-                    masuk = st.form_submit_button("Masuk", type="primary", width="stretch")
+                kata_sandi = st.text_input(
+                    "Kata Sandi",
+                    type="password",
+                    placeholder="Masukkan kata sandi",
+                    autocomplete="current-password",
+                )
+                masuk = st.form_submit_button("Masuk", type="primary", width="stretch")
 
-                if masuk:
-                    email_bersih = (email or "").strip()
-                    if not email_bersih or not kata_sandi:
-                        st.session_state["login_error"] = (
-                            "Email dan kata sandi wajib diisi. Silakan lengkapi kedua kolom."
-                        )
-                        st.rerun()
-                    pengguna = autentikasi(email_bersih, kata_sandi)
-                    if pengguna is None:
-                        st.session_state["login_error"] = (
-                            "Email atau kata sandi salah. Periksa kembali penulisan email "
-                            "dan kata sandi Anda, lalu coba lagi."
-                        )
-                        st.rerun()
-                    st.session_state.pop("login_error", None)
-                    st.session_state["user"] = pengguna
-                    if pengguna["role"] == "manajer":
-                        st.session_state["nav_manajer"] = "dasbor"
-                    set_flash(
-                        "success",
-                        f"Selamat datang, {pengguna['nama']}. "
-                        f"Anda masuk sebagai {LABEL_PERAN[pengguna['role']]}.",
+            if masuk:
+                email_bersih = (email or "").strip()
+                if not email_bersih or not kata_sandi:
+                    st.session_state["login_error"] = (
+                        "Email dan kata sandi wajib diisi. Silakan lengkapi kedua kolom."
                     )
                     st.rerun()
-
-                st.markdown(
-                    '<div class="login-divider" role="presentation"></div>'
-                    '<div class="login-catatan">'
-                    "<p><strong>Akun demo untuk referensi</strong><br>"
-                    "Staf Dapur &middot; staf@mcdonalds.demo / staf123<br>"
-                    "Manajer Gerai &middot; manajer@mcdonalds.demo / manajer123</p>"
-                    "</div>",
-                    unsafe_allow_html=True,
+                pengguna = autentikasi(email_bersih, kata_sandi)
+                if pengguna is None:
+                    st.session_state["login_error"] = (
+                        "Email atau kata sandi salah. Periksa kembali penulisan email "
+                        "dan kata sandi Anda, lalu coba lagi."
+                    )
+                    st.rerun()
+                st.session_state.pop("login_error", None)
+                st.session_state["user"] = pengguna
+                if pengguna["role"] == "manajer":
+                    st.session_state["nav_manajer"] = "dasbor"
+                else:
+                    st.session_state["nav_staf"] = "catat"
+                set_flash(
+                    "success",
+                    f"Selamat datang, {pengguna['nama']}. "
+                    f"Anda masuk sebagai {LABEL_PERAN[pengguna['role']]}.",
                 )
+                st.rerun()
+
+            st.markdown(
+                '<div class="login-divider" role="presentation"></div>'
+                '<div class="login-catatan">'
+                "<p><strong>Akun demo untuk referensi</strong><br>"
+                "Staf Dapur &middot; staf@mcdonalds.demo / staf123<br>"
+                "Manajer Gerai &middot; manajer@mcdonalds.demo / manajer123</p>"
+                "</div>",
+                unsafe_allow_html=True,
+            )
 
 
 # ---------------------------------------------------------------------------
 # Ruang Staf Dapur
 # ---------------------------------------------------------------------------
 def render_halaman_staf(pengguna: dict) -> None:
-    """Halaman staf dapur: form pencatatan shift, target AI, dan riwayat catatan."""
-    render_header(
-        pengguna,
-        eyebrow="Ruang Staf Dapur",
-        judul="Catat Penjualan Shift",
-        deskripsi="Catat hasil penjualan dan sisa makanan tiap shift. Sisa porsi dan estimasi kerugian rupiah dihitung otomatis.",
-    )
+    """Halaman staf dapur: form pencatatan + target AI, atau riwayat & koreksi."""
+    aktif = st.session_state.get("nav_staf", "catat")
+    if aktif not in ("catat", "riwayat"):
+        aktif = "catat"
+        st.session_state["nav_staf"] = aktif
+    if aktif == "catat":
+        render_header(
+            pengguna,
+            eyebrow="Ruang Staf Dapur",
+            judul="Catat Penjualan Shift",
+            deskripsi="Catat hasil penjualan dan sisa makanan tiap shift. Sisa porsi dan estimasi kerugian rupiah dihitung otomatis.",
+        )
+    else:
+        render_header(
+            pengguna,
+            eyebrow="Ruang Staf Dapur",
+            judul="Riwayat Catatan Shift",
+            deskripsi="Tinjau, filter, dan koreksi catatan penjualan serta sisa makanan yang tersimpan di basis data gerai.",
+        )
     try:
         menus = ambil_menu()
         riwayat = ambil_riwayat_shift()
@@ -1133,150 +1241,146 @@ def render_halaman_staf(pengguna: dict) -> None:
         return
 
     nama_menu_opsi = [m["nama_menu"] for m in menus]
-    peta_menu = {m["nama_menu"]: m for m in menus}
-
-    kolom_form, kolom_ai = st.columns([1.42, 1], gap="large")
 
     # ------------------------- Form pencatatan shift -------------------------
-    with kolom_form:
-        with st.container(border=True, key="kartu_form_staf"):
-            st.markdown(
-                '<p class="eyebrow">Form pencatatan</p>'
-                '<h2 class="card-title">Penjualan &amp; sisa makanan</h2>'
-                '<p class="card-desc">Isi hasil satu shift untuk satu menu. '
-                "Sisa dan estimasi kerugian langsung terhitung sebelum disimpan.</p>",
-                unsafe_allow_html=True,
-            )
-            baris1, baris2 = st.columns(2, gap="small")
-            with baris1:
-                tanggal = st.date_input(
-                    "Tanggal shift",
-                    value=date.today(),
-                    max_value=date.today(),
-                    format="DD/MM/YYYY",
-                    key="st_tanggal",
+    if aktif == "catat":
+        peta_menu = {m["nama_menu"]: m for m in menus}
+        kolom_form, kolom_ai = st.columns([1.42, 1], gap="large")
+
+        with kolom_form:
+            with st.container(border=True, key="kartu_form_staf"):
+                st.markdown(
+                    '<p class="eyebrow">Form pencatatan</p>'
+                    '<h2 class="card-title">Penjualan &amp; sisa makanan</h2>'
+                    '<p class="card-desc">Isi hasil satu shift untuk satu menu. '
+                    "Sisa dan estimasi kerugian langsung terhitung sebelum disimpan.</p>",
+                    unsafe_allow_html=True,
                 )
-            with baris2:
-                shift = st.selectbox("Waktu shift", SHIFT_VALID, key="st_shift")
-            hari = NAMA_HARI[tanggal.weekday()]
-            st.markdown(
-                f'<p class="form-note">Hari <strong>{e(hari)}</strong> dihitung otomatis dari tanggal.</p>',
-                unsafe_allow_html=True,
-            )
-
-            menu_nama = st.selectbox("Menu", nama_menu_opsi, key="st_menu")
-            menu_terpilih = peta_menu[menu_nama]
-
-            baris3, baris4 = st.columns(2, gap="small")
-            with baris3:
-                cuaca = st.selectbox("Kondisi cuaca", CUACA_VALID, key="st_cuaca")
-            with baris4:
-                ada_promo = st.checkbox("Ada promo pada shift ini", key="st_promo")
-
-            baris5, baris6 = st.columns(2, gap="small")
-            with baris5:
-                jumlah_dimasak = int(
-                    st.number_input(
-                        "Jumlah dimasak (porsi)",
-                        min_value=0,
-                        max_value=100000,
-                        value=40,
-                        step=1,
-                        key="st_dimasak",
+                baris1, baris2 = st.columns(2, gap="small")
+                with baris1:
+                    tanggal = st.date_input(
+                        "Tanggal shift",
+                        value=date.today(),
+                        max_value=date.today(),
+                        format="DD/MM/YYYY",
+                        key="st_tanggal",
                     )
+                with baris2:
+                    shift = st.selectbox("Waktu shift", SHIFT_VALID, key="st_shift")
+                hari = NAMA_HARI[tanggal.weekday()]
+                st.markdown(
+                    f'<p class="form-note">Hari <strong>{e(hari)}</strong> dihitung otomatis dari tanggal.</p>',
+                    unsafe_allow_html=True,
                 )
-            with baris6:
-                jumlah_terjual = int(
-                    st.number_input(
-                        "Jumlah terjual (porsi)",
-                        min_value=0,
-                        max_value=100000,
-                        value=35,
-                        step=1,
-                        key="st_terjual",
+
+                menu_nama = st.selectbox("Menu", nama_menu_opsi, key="st_menu")
+                menu_terpilih = peta_menu[menu_nama]
+
+                baris3, baris4 = st.columns(2, gap="small")
+                with baris3:
+                    cuaca = st.selectbox("Kondisi cuaca", CUACA_VALID, key="st_cuaca")
+                with baris4:
+                    ada_promo = st.checkbox("Ada promo pada shift ini", key="st_promo")
+
+                baris5, baris6 = st.columns(2, gap="small")
+                with baris5:
+                    jumlah_dimasak = int(
+                        st.number_input(
+                            "Jumlah dimasak (porsi)",
+                            min_value=0,
+                            max_value=100000,
+                            value=40,
+                            step=1,
+                            key="st_dimasak",
+                        )
                     )
+                with baris6:
+                    jumlah_terjual = int(
+                        st.number_input(
+                            "Jumlah terjual (porsi)",
+                            min_value=0,
+                            max_value=100000,
+                            value=35,
+                            step=1,
+                            key="st_terjual",
+                        )
+                    )
+
+                valid = jumlah_dimasak >= 1 and jumlah_terjual <= jumlah_dimasak
+                jumlah_sisa = max(jumlah_dimasak - jumlah_terjual, 0) if valid else 0
+                estimasi_kerugian = jumlah_sisa * int(menu_terpilih["biaya_per_porsi"])
+
+                st.markdown(
+                    f'<div class="hitung-box{" tidak-valid" if not valid else ""}">'
+                    f'<div><p class="hitung-label">Sisa makanan</p>'
+                    f'<p class="hitung-nilai">{jumlah_sisa}<span>porsi</span></p></div>'
+                    f'<div><p class="hitung-label">Estimasi kerugian</p>'
+                    f'<p class="hitung-nilai kerugian">{format_rupiah(estimasi_kerugian)}</p></div>'
+                    "</div>"
+                    f'<p class="form-note">Estimasi kerugian = sisa porsi × biaya bahan '
+                    f"{format_rupiah(menu_terpilih['biaya_per_porsi'])} per porsi "
+                    f"(harga jual {format_rupiah(menu_terpilih['harga_jual'])}).</p>",
+                    unsafe_allow_html=True,
                 )
 
-            valid = jumlah_dimasak >= 1 and jumlah_terjual <= jumlah_dimasak
-            jumlah_sisa = max(jumlah_dimasak - jumlah_terjual, 0) if valid else 0
-            estimasi_kerugian = jumlah_sisa * int(menu_terpilih["biaya_per_porsi"])
-
-            st.markdown(
-                f'<div class="hitung-box{" tidak-valid" if not valid else ""}">'
-                f'<div><p class="hitung-label">Sisa makanan</p>'
-                f'<p class="hitung-nilai">{jumlah_sisa}<span>porsi</span></p></div>'
-                f'<div><p class="hitung-label">Estimasi kerugian</p>'
-                f'<p class="hitung-nilai kerugian">{format_rupiah(estimasi_kerugian)}</p></div>'
-                "</div>"
-                f'<p class="form-note">Estimasi kerugian = sisa porsi × biaya bahan '
-                f"{format_rupiah(menu_terpilih['biaya_per_porsi'])} per porsi "
-                f"(harga jual {format_rupiah(menu_terpilih['harga_jual'])}).</p>",
-                unsafe_allow_html=True,
-            )
-
-            if jumlah_dimasak < 1:
-                st.error("Jumlah dimasak harus minimal 1 porsi.")
-            elif jumlah_terjual > jumlah_dimasak:
-                st.error("Jumlah terjual melebihi jumlah dimasak. Periksa kembali angka sebelum menyimpan.")
-
-            if st.button("Simpan catatan shift", key="simpan_shift", type="primary", width="stretch"):
                 if jumlah_dimasak < 1:
-                    st.error("Catatan belum disimpan: jumlah dimasak harus minimal 1 porsi.")
+                    st.error("Jumlah dimasak harus minimal 1 porsi.")
                 elif jumlah_terjual > jumlah_dimasak:
-                    st.error("Catatan belum disimpan: jumlah terjual tidak boleh melebihi jumlah dimasak.")
-                else:
-                    try:
-                        simpan_log_shift(
-                            menu_id=menu_terpilih["id"],
-                            tanggal=tanggal,
-                            shift=shift,
-                            cuaca=cuaca,
-                            ada_promo=ada_promo,
-                            jumlah_dimasak=jumlah_dimasak,
-                            jumlah_terjual=jumlah_terjual,
-                            dicatat_oleh=pengguna["id"],
-                        )
-                    except sqlite3.Error as exc:
-                        st.error(
-                            f"Catatan gagal disimpan karena kendala basis data: {exc}. "
-                            "Silakan coba simpan sekali lagi."
-                        )
-                    else:
-                        # Parameter shift dan menu dipertahankan agar staf dapat langsung mencatat menu berikutnya
-                        set_flash(
-                            "success",
-                            f"Catatan {menu_nama} shift {shift} ({format_tanggal(tanggal.isoformat())}) tersimpan. "
-                            f"Sisa {jumlah_sisa} porsi dengan estimasi kerugian {format_rupiah(estimasi_kerugian)}.",
-                        )
-                        st.rerun()
+                    st.error("Jumlah terjual melebihi jumlah dimasak. Periksa kembali angka sebelum menyimpan.")
 
-    # ------------------------- Target masak dari AI -------------------------
-    with kolom_ai:
-        try:
-            hasil_ai = prediksi_produksi(menu_nama, hari, shift, cuaca, ada_promo)
-        except (ValueError, FileNotFoundError) as exc:
-            st.markdown(
-                html_kosong(
-                    "Target masak AI belum tersedia",
-                    f"{exc} Catatan penjualan tetap dapat disimpan seperti biasa.",
-                ),
-                unsafe_allow_html=True,
-            )
-        else:
-            st.markdown(html_tiket(hasil_ai, kompak=True), unsafe_allow_html=True)
+                if st.button("Simpan catatan shift", key="simpan_shift", type="primary", width="stretch"):
+                    if jumlah_dimasak < 1:
+                        st.error("Catatan belum disimpan: jumlah dimasak harus minimal 1 porsi.")
+                    elif jumlah_terjual > jumlah_dimasak:
+                        st.error("Catatan belum disimpan: jumlah terjual tidak boleh melebihi jumlah dimasak.")
+                    else:
+                        try:
+                            simpan_log_shift(
+                                menu_id=menu_terpilih["id"],
+                                tanggal=tanggal,
+                                shift=shift,
+                                cuaca=cuaca,
+                                ada_promo=ada_promo,
+                                jumlah_dimasak=jumlah_dimasak,
+                                jumlah_terjual=jumlah_terjual,
+                                dicatat_oleh=pengguna["id"],
+                            )
+                        except sqlite3.Error as exc:
+                            st.error(
+                                f"Catatan gagal disimpan karena kendala basis data: {exc}. "
+                                "Silakan coba simpan sekali lagi."
+                            )
+                        else:
+                            # Parameter shift dan menu dipertahankan agar staf dapat langsung mencatat menu berikutnya
+                            set_flash(
+                                "success",
+                                f"Catatan {menu_nama} shift {shift} ({format_tanggal(tanggal.isoformat())}) tersimpan. "
+                                f"Sisa {jumlah_sisa} porsi dengan estimasi kerugian {format_rupiah(estimasi_kerugian)}.",
+                            )
+                            st.rerun()
+
+        # ------------------------- Target masak dari AI -------------------------
+        with kolom_ai:
+            try:
+                hasil_ai = prediksi_produksi(menu_nama, hari, shift, cuaca, ada_promo)
+            except (ValueError, FileNotFoundError) as exc:
+                st.markdown(
+                    html_kosong(
+                        "Target masak AI belum tersedia",
+                        f"{exc} Catatan penjualan tetap dapat disimpan seperti biasa.",
+                    ),
+                    unsafe_allow_html=True,
+                )
+            else:
+                st.markdown(html_tiket(hasil_ai, kompak=True), unsafe_allow_html=True)
+        return
 
     # ------------------------- Riwayat catatan shift -------------------------
-    st.markdown(
-        '<div class="section-head"><h2 class="section-title">Riwayat catatan shift</h2>'
-        '<p class="section-desc">Seluruh catatan penjualan dan sisa makanan yang tersimpan di basis data gerai.</p></div>',
-        unsafe_allow_html=True,
-    )
-
     if not riwayat:
         st.markdown(
             html_kosong(
                 "Belum ada catatan shift",
-                "Catatan yang Anda simpan melalui formulir di atas akan muncul di sini. "
+                "Catatan yang Anda simpan melalui formulir Catat Penjualan akan muncul di sini. "
                 "Mulai dengan mencatat shift pertama hari ini.",
             ),
             unsafe_allow_html=True,
@@ -1375,12 +1479,18 @@ def render_halaman_staf(pengguna: dict) -> None:
 # Ruang Manajer Gerai
 # ---------------------------------------------------------------------------
 def render_halaman_manajer(pengguna: dict) -> None:
-    """Halaman manajer gerai dengan empat tab utama."""
+    """Halaman manajer gerai: judul mengikuti menu navigasi di sidebar."""
+    kode_valid = [kode for kode, _ in NAV_MANAJER]
+    if st.session_state.get("nav_manajer") not in kode_valid:
+        st.session_state["nav_manajer"] = kode_valid[0]
+    navigasi_aktif = st.session_state["nav_manajer"]
+    judul, deskripsi = JUDUL_MANAJER.get(navigasi_aktif, JUDUL_MANAJER["dasbor"])
+
     render_header(
         pengguna,
         eyebrow="Ruang Manajer Gerai",
-        judul="Dasbor Produksi Gerai",
-        deskripsi="Pantau sisa makanan dan kerugian, hitung target masak dengan AI, kelola daftar menu, serta tinjau akurasi model.",
+        judul=judul,
+        deskripsi=deskripsi,
     )
     try:
         menus = ambil_menu()
@@ -1388,20 +1498,6 @@ def render_halaman_manajer(pengguna: dict) -> None:
     except sqlite3.Error as exc:
         st.error(f"Data gerai gagal dimuat dari basis data: {exc}")
         return
-
-    kode_valid = [kode for kode, _ in NAV_MANAJER]
-    if st.session_state.get("nav_manajer") not in kode_valid:
-        st.session_state["nav_manajer"] = kode_valid[0]
-    navigasi_aktif = st.session_state["nav_manajer"]
-
-    with st.container(key="nav_manajer"):
-        kolom_nav = st.columns([1.05, 1.6, 1.15, 1.5, 2.6], gap="small", vertical_alignment="center")
-        for kolom, (kode, label) in zip(kolom_nav, NAV_MANAJER):
-            with kolom:
-                kunci_nav = f"nav_aktif_{kode}" if navigasi_aktif == kode else f"nav_{kode}"
-                if st.button(label, key=kunci_nav, width="stretch"):
-                    st.session_state["nav_manajer"] = kode
-                    st.rerun()
 
     if navigasi_aktif == "dasbor":
         render_dasbor_manajer(riwayat)
@@ -1480,7 +1576,7 @@ def render_dasbor_manajer(riwayat: list[dict]) -> None:
             html_kosong(
                 "Belum ada data untuk ditampilkan",
                 "Dasbor akan terisi setelah Staf Dapur mencatat penjualan dan sisa makanan shift. "
-                "Minta staf masuk melalui tombol Staf Dapur di halaman awal.",
+                "Minta Staf Dapur masuk melalui halaman login lalu mencatat shift pertama.",
             ),
             unsafe_allow_html=True,
         )
@@ -1547,9 +1643,9 @@ def render_prediksi_manajer(menus: list[dict]) -> None:
     with kolom_input:
         with st.container(border=True, key="kartu_prediksi"):
             st.markdown(
-                '<p class="eyebrow">Simulasi prediksi</p>'
-                '<h2 class="card-title">Prediksi Produksi AI</h2>'
-                '<p class="card-desc">Pilih parameter shift sebelum produksi dimulai, lalu lihat target masak optimal dari model RandomForest.</p>',
+                '<p class="eyebrow">Parameter shift</p>'
+                '<h2 class="card-title">Atur kondisi prediksi</h2>'
+                '<p class="card-desc">Pilih menu, hari, shift, cuaca, dan status promo sebelum produksi dimulai, lalu lihat target masak optimal dari model RandomForest.</p>',
                 unsafe_allow_html=True,
             )
             with st.form(key="form_prediksi", border=False):
@@ -1837,12 +1933,6 @@ def render_evaluasi_model() -> None:
         st.error(f"Metrik evaluasi tidak dapat ditampilkan karena formatnya tidak sesuai: {exc}")
         return
 
-    st.markdown(
-        '<div class="section-head rapat-atas"><h2 class="section-title">Evaluasi Model AI</h2>'
-        '<p class="section-desc">Hasil pengujian RandomForestRegressor pada 20% data uji yang tidak dipakai saat pelatihan.</p></div>',
-        unsafe_allow_html=True,
-    )
-
     kolom1, kolom2, kolom3 = st.columns(3, gap="medium")
     with kolom1:
         st.markdown(
@@ -1947,7 +2037,7 @@ def main() -> None:
     st.set_page_config(
         page_title="McDonald's | Prediksi Produksi & Sisa Makanan",
         layout="wide",
-        initial_sidebar_state="collapsed",
+        initial_sidebar_state="auto",
     )
     st.html(f"<style>{CSS}</style>")
 
@@ -1962,8 +2052,15 @@ def main() -> None:
 
     pengguna = st.session_state.get("user")
     if not pengguna:
+        # Halaman login berdiri sendiri tanpa sidebar; sembunyikan sidebar bawaan Streamlit.
+        st.html(
+            "<style>[data-testid=\"stSidebar\"], [data-testid=\"stHeader\"], "
+            "[data-testid=\"stSidebarCollapsedControl\"], [data-testid=\"collapsedControl\"], "
+            "[data-testid=\"stSidebarResizer\"] { display: none !important; }</style>"
+        )
         render_login()
         return
+    render_sidebar(pengguna)
     if pengguna["role"] == "staf":
         render_halaman_staf(pengguna)
     elif pengguna["role"] == "manajer":
