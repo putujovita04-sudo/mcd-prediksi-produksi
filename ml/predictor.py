@@ -23,6 +23,8 @@ Atau jalankan demo dari terminal:
 
 from __future__ import annotations
 
+import warnings
+from collections import UserList
 from decimal import ROUND_CEILING, Decimal
 from functools import lru_cache
 from numbers import Integral
@@ -58,6 +60,39 @@ class ModelGagalDimuatError(RuntimeError):
     """
 
 
+class _RemainderColsListKompatibel(UserList):
+    """Alias kelas internal scikit-learn 1.6.1 untuk kompatibilitas model lama.
+
+    ``ml/model.pkl`` dibuat dengan scikit-learn 1.6.1 dan menyimpan referensi
+    ke ``sklearn.compose._column_transformer._RemainderColsList``. Kelas
+    tersebut dihapus pada scikit-learn 1.7+, sehingga perlu disediakan kembali
+    agar model dapat dimuat di Python 3.14+ (scikit-learn 1.7.2).
+    """
+
+    def __init__(
+        self,
+        columns=(),
+        *,
+        future_dtype=None,
+        warning_was_emitted=False,
+        warning_enabled=True,
+    ):
+        super().__init__(columns)
+        self.future_dtype = future_dtype
+        self.warning_was_emitted = warning_was_emitted
+        self.warning_enabled = warning_enabled
+
+
+def _siapkan_kompatibilitas_sklearn() -> None:
+    """Menyediakan alias kelas lama agar model hasil pelatihan 1.6.1 tetap bisa dimuat."""
+    try:
+        from sklearn.compose import _column_transformer
+    except ImportError:
+        return
+    if not hasattr(_column_transformer, "_RemainderColsList"):
+        _column_transformer._RemainderColsList = _RemainderColsListKompatibel
+
+
 @lru_cache(maxsize=1)
 def muat_model(model_path: str | None = None):
     """Memuat model dari disk sekali saja (di-cache), lalu mengembalikannya.
@@ -72,12 +107,16 @@ def muat_model(model_path: str | None = None):
             f"Model prediksi tidak ditemukan di {path}. Pastikan berkas ml/model.pkl "
             "tersedia di proyek, atau jalankan 'python ml/train_model.py' untuk melatih ulang model."
         )
+    _siapkan_kompatibilitas_sklearn()
     try:
-        return joblib.load(path)
+        with warnings.catch_warnings():
+            # Model dilatih dengan 1.6.1; peringatan versi saat dimuat di 1.7.2 tidak mengganggu.
+            warnings.filterwarnings("ignore", message="Trying to unpickle estimator")
+            return joblib.load(path)
     except Exception as exc:
         raise ModelGagalDimuatError(
             f"Model prediksi gagal dimuat dari {path}. Berkas model kemungkinan rusak atau dibuat "
-            "dengan versi scikit-learn yang tidak cocok (gunakan scikit-learn==1.6.1). "
+            "dengan versi scikit-learn yang tidak cocok (gunakan scikit-learn==1.6.1 atau 1.7.2 pada Python 3.14+). "
             f"Detail teknis: {type(exc).__name__}: {exc}. "
             "Jalankan ulang 'python ml/train_model.py' untuk melatih ulang model."
         ) from exc
@@ -139,7 +178,7 @@ def prediksi_terjual(
     except Exception as exc:
         raise ModelGagalDimuatError(
             "Model prediksi tidak dapat menjalankan prediksi. Berkas model kemungkinan dibuat "
-            "dengan versi scikit-learn yang tidak cocok (gunakan scikit-learn==1.6.1). "
+            "dengan versi scikit-learn yang tidak cocok (gunakan scikit-learn==1.6.1 atau 1.7.2 pada Python 3.14+). "
             f"Detail teknis: {type(exc).__name__}: {exc}. "
             "Jalankan ulang 'python ml/train_model.py' untuk melatih ulang model."
         ) from exc
@@ -195,7 +234,7 @@ def rata_rata_permintaan_menu(nama_menu: str, model_path: str | None = None) -> 
     except Exception as exc:
         raise ModelGagalDimuatError(
             "Model prediksi tidak dapat menghitung rata-rata permintaan menu. Berkas model "
-            "kemungkinan dibuat dengan versi scikit-learn yang tidak cocok (gunakan scikit-learn==1.6.1). "
+            "kemungkinan dibuat dengan versi scikit-learn yang tidak cocok (gunakan scikit-learn==1.6.1 atau 1.7.2 pada Python 3.14+). "
             f"Detail teknis: {type(exc).__name__}: {exc}. "
             "Jalankan ulang 'python ml/train_model.py' untuk melatih ulang model."
         ) from exc

@@ -1,6 +1,7 @@
 # Kebutuhan pustaka Python untuk Sistem Prediksi Produksi & Pengurangan Sisa Makanan McDonald's
 streamlit
-scikit-learn==1.6.1
+scikit-learn==1.6.1; python_version < "3.14"
+scikit-learn==1.7.2; python_version >= "3.14"
 pandas
 numpy
 plotly
