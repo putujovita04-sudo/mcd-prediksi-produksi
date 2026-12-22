@@ -1,0 +1,7 @@
+# Kebutuhan pustaka Python untuk Sistem Prediksi Produksi & Pengurangan Sisa Makanan McDonald's
+streamlit
+scikit-learn
+pandas
+numpy
+plotly
+joblib

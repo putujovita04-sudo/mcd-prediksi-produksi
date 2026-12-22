@@ -1,0 +1,201 @@
+nama_menu,hari,shift,cuaca,ada_promo,jumlah_terjual
+Ayam Krispi,Selasa,Pagi,Hujan,0,31
+Nugget,Senin,Siang,Hujan,0,37
+Nugget,Selasa,Siang,Hujan,0,42
+Ayam Krispi,Rabu,Malam,Cerah,0,51
+Nugget,Selasa,Pagi,Cerah,1,35
+Kentang Goreng,Minggu,Siang,Hujan,1,99
+Burger Daging,Senin,Pagi,Hujan,0,28
+Ayam Krispi,Jumat,Malam,Cerah,1,81
+Burger Daging,Minggu,Pagi,Cerah,0,46
+Nugget,Minggu,Pagi,Cerah,0,39
+Ayam Krispi,Minggu,Malam,Hujan,0,53
+Nugget,Rabu,Malam,Hujan,0,31
+Nugget,Minggu,Malam,Cerah,0,51
+Ayam Krispi,Jumat,Pagi,Hujan,1,45
+Ayam Krispi,Selasa,Pagi,Cerah,1,46
+Nugget,Minggu,Malam,Cerah,0,49
+Kentang Goreng,Kamis,Siang,Cerah,0,83
+Ayam Krispi,Senin,Siang,Cerah,1,83
+Nugget,Senin,Siang,Cerah,1,66
+Kentang Goreng,Minggu,Malam,Cerah,1,95
+Kentang Goreng,Jumat,Malam,Cerah,0,68
+Ayam Krispi,Senin,Pagi,Cerah,0,42
+Nugget,Sabtu,Pagi,Cerah,0,38
+Kentang Goreng,Senin,Pagi,Cerah,1,55
+Nugget,Rabu,Malam,Cerah,1,47
+Kentang Goreng,Jumat,Pagi,Cerah,0,59
+Nugget,Selasa,Pagi,Hujan,1,26
+Burger Daging,Selasa,Pagi,Hujan,1,36
+Ayam Krispi,Selasa,Siang,Cerah,1,84
+Ayam Krispi,Rabu,Pagi,Cerah,1,56
+Kentang Goreng,Selasa,Pagi,Cerah,0,45
+Nugget,Selasa,Malam,Cerah,1,49
+Kentang Goreng,Selasa,Malam,Cerah,0,55
+Kentang Goreng,Jumat,Siang,Cerah,1,109
+Nugget,Rabu,Pagi,Cerah,1,39
+Ayam Krispi,Jumat,Siang,Cerah,0,87
+Nugget,Senin,Pagi,Cerah,0,28
+Kentang Goreng,Kamis,Pagi,Cerah,0,50
+Burger Daging,Sabtu,Siang,Cerah,0,81
+Burger Daging,Kamis,Malam,Cerah,1,58
+Ayam Krispi,Kamis,Pagi,Cerah,0,44
+Ayam Krispi,Jumat,Pagi,Hujan,0,40
+Kentang Goreng,Senin,Pagi,Hujan,0,38
+Ayam Krispi,Kamis,Siang,Hujan,0,54
+Nugget,Sabtu,Malam,Hujan,1,50
+Kentang Goreng,Selasa,Siang,Cerah,0,78
+Kentang Goreng,Rabu,Pagi,Cerah,0,50
+Ayam Krispi,Senin,Pagi,Hujan,1,38
+Kentang Goreng,Minggu,Malam,Hujan,0,60
+Kentang Goreng,Kamis,Siang,Hujan,0,69
+Burger Daging,Minggu,Pagi,Cerah,0,44
+Burger Daging,Kamis,Siang,Cerah,0,64
+Nugget,Kamis,Pagi,Hujan,0,25
+Kentang Goreng,Sabtu,Siang,Cerah,0,103
+Burger Daging,Jumat,Pagi,Cerah,0,43
+Nugget,Selasa,Siang,Hujan,0,39
+Nugget,Kamis,Siang,Cerah,1,61
+Ayam Krispi,Rabu,Malam,Cerah,1,68
+Burger Daging,Minggu,Malam,Cerah,1,71
+Nugget,Kamis,Malam,Hujan,0,32
+Burger Daging,Jumat,Siang,Cerah,0,76
+Kentang Goreng,Jumat,Pagi,Cerah,0,59
+Burger Daging,Selasa,Malam,Hujan,0,35
+Burger Daging,Rabu,Siang,Cerah,0,63
+Ayam Krispi,Senin,Siang,Hujan,1,64
+Kentang Goreng,Jumat,Pagi,Cerah,0,55
+Ayam Krispi,Rabu,Siang,Cerah,1,85
+Burger Daging,Selasa,Malam,Cerah,0,46
+Ayam Krispi,Selasa,Malam,Hujan,0,41
+Burger Daging,Minggu,Siang,Cerah,0,80
+Burger Daging,Senin,Pagi,Cerah,1,43
+Burger Daging,Jumat,Pagi,Cerah,0,45
+Nugget,Jumat,Pagi,Cerah,0,38
+Nugget,Minggu,Siang,Cerah,1,87
+Kentang Goreng,Sabtu,Pagi,Hujan,1,61
+Nugget,Jumat,Malam,Cerah,0,45
+Burger Daging,Sabtu,Pagi,Cerah,0,46
+Burger Daging,Senin,Siang,Cerah,1,73
+Ayam Krispi,Selasa,Siang,Hujan,0,53
+Nugget,Minggu,Pagi,Cerah,0,40
+Burger Daging,Jumat,Siang,Cerah,1,92
+Ayam Krispi,Sabtu,Siang,Cerah,1,112
+Burger Daging,Kamis,Pagi,Cerah,0,40
+Kentang Goreng,Sabtu,Pagi,Cerah,0,64
+Nugget,Selasa,Pagi,Cerah,1,34
+Burger Daging,Kamis,Pagi,Cerah,1,51
+Kentang Goreng,Sabtu,Pagi,Hujan,0,56
+Nugget,Rabu,Siang,Cerah,1,68
+Kentang Goreng,Minggu,Siang,Hujan,0,82
+Nugget,Selasa,Malam,Cerah,0,33
+Kentang Goreng,Selasa,Siang,Cerah,1,99
+Nugget,Kamis,Pagi,Cerah,0,32
+Ayam Krispi,Senin,Malam,Cerah,0,50
+Burger Daging,Sabtu,Siang,Cerah,1,94
+Kentang Goreng,Rabu,Malam,Cerah,0,68
+Burger Daging,Senin,Siang,Cerah,1,76
+Nugget,Sabtu,Malam,Cerah,0,52
+Burger Daging,Sabtu,Malam,Hujan,0,51
+Nugget,Senin,Malam,Hujan,0,27
+Ayam Krispi,Minggu,Siang,Hujan,0,74
+Ayam Krispi,Kamis,Pagi,Cerah,1,54
+Nugget,Kamis,Malam,Cerah,0,42
+Nugget,Kamis,Pagi,Hujan,1,31
+Nugget,Senin,Siang,Hujan,0,37
+Kentang Goreng,Rabu,Pagi,Cerah,0,42
+Kentang Goreng,Rabu,Siang,Cerah,0,79
+Nugget,Jumat,Siang,Hujan,1,62
+Ayam Krispi,Sabtu,Pagi,Cerah,0,62
+Ayam Krispi,Minggu,Pagi,Cerah,0,60
+Nugget,Jumat,Pagi,Hujan,0,31
+Burger Daging,Kamis,Siang,Cerah,0,63
+Nugget,Kamis,Siang,Cerah,0,52
+Burger Daging,Sabtu,Malam,Cerah,1,73
+Ayam Krispi,Jumat,Malam,Cerah,0,66
+Ayam Krispi,Rabu,Pagi,Cerah,0,43
+Burger Daging,Kamis,Pagi,Cerah,0,39
+Nugget,Sabtu,Siang,Hujan,1,69
+Burger Daging,Rabu,Pagi,Cerah,0,38
+Ayam Krispi,Sabtu,Pagi,Cerah,0,52
+Kentang Goreng,Kamis,Pagi,Hujan,1,49
+Ayam Krispi,Minggu,Pagi,Hujan,0,44
+Kentang Goreng,Minggu,Pagi,Cerah,1,76
+Kentang Goreng,Jumat,Siang,Cerah,0,93
+Ayam Krispi,Selasa,Pagi,Cerah,0,42
+Kentang Goreng,Selasa,Pagi,Cerah,1,59
+Kentang Goreng,Kamis,Malam,Hujan,0,48
+Ayam Krispi,Jumat,Pagi,Hujan,0,37
+Nugget,Senin,Pagi,Cerah,1,34
+Burger Daging,Senin,Siang,Hujan,0,44
+Kentang Goreng,Rabu,Siang,Hujan,0,70
+Burger Daging,Rabu,Siang,Cerah,0,59
+Burger Daging,Kamis,Malam,Cerah,0,47
+Kentang Goreng,Minggu,Pagi,Cerah,1,78
+Kentang Goreng,Minggu,Pagi,Hujan,1,57
+Burger Daging,Sabtu,Pagi,Cerah,0,55
+Kentang Goreng,Senin,Pagi,Hujan,0,36
+Kentang Goreng,Jumat,Malam,Cerah,0,77
+Ayam Krispi,Kamis,Pagi,Cerah,1,51
+Nugget,Rabu,Pagi,Cerah,0,30
+Ayam Krispi,Kamis,Malam,Hujan,1,52
+Burger Daging,Selasa,Siang,Cerah,0,66
+Burger Daging,Minggu,Siang,Cerah,0,82
+Nugget,Senin,Pagi,Hujan,0,23
+Ayam Krispi,Sabtu,Malam,Cerah,0,74
+Ayam Krispi,Jumat,Siang,Hujan,0,67
+Burger Daging,Rabu,Pagi,Hujan,0,29
+Kentang Goreng,Senin,Malam,Cerah,1,74
+Ayam Krispi,Senin,Siang,Hujan,0,51
+Burger Daging,Jumat,Malam,Cerah,1,64
+Ayam Krispi,Minggu,Pagi,Cerah,0,53
+Burger Daging,Jumat,Malam,Cerah,0,57
+Kentang Goreng,Sabtu,Siang,Cerah,0,110
+Kentang Goreng,Rabu,Malam,Cerah,0,59
+Kentang Goreng,Kamis,Malam,Hujan,0,47
+Nugget,Rabu,Siang,Cerah,0,52
+Nugget,Minggu,Siang,Hujan,0,52
+Ayam Krispi,Sabtu,Malam,Cerah,0,78
+Nugget,Jumat,Siang,Hujan,0,49
+Ayam Krispi,Minggu,Siang,Cerah,1,103
+Kentang Goreng,Sabtu,Malam,Cerah,0,77
+Burger Daging,Minggu,Malam,Cerah,0,53
+Ayam Krispi,Sabtu,Siang,Hujan,0,73
+Kentang Goreng,Senin,Siang,Hujan,0,60
+Nugget,Senin,Malam,Cerah,0,39
+Burger Daging,Rabu,Malam,Hujan,0,33
+Nugget,Rabu,Pagi,Cerah,1,41
+Ayam Krispi,Kamis,Malam,Cerah,0,56
+Burger Daging,Selasa,Siang,Cerah,0,63
+Kentang Goreng,Selasa,Pagi,Cerah,1,54
+Burger Daging,Senin,Pagi,Hujan,0,32
+Burger Daging,Senin,Malam,Cerah,0,46
+Burger Daging,Minggu,Pagi,Hujan,0,35
+Burger Daging,Selasa,Pagi,Cerah,0,32
+Nugget,Sabtu,Siang,Hujan,0,53
+Ayam Krispi,Senin,Malam,Cerah,1,67
+Nugget,Sabtu,Pagi,Hujan,0,29
+Kentang Goreng,Rabu,Pagi,Cerah,1,53
+Burger Daging,Rabu,Malam,Cerah,0,46
+Ayam Krispi,Senin,Pagi,Hujan,0,33
+Kentang Goreng,Sabtu,Malam,Hujan,1,81
+Kentang Goreng,Selasa,Malam,Cerah,1,74
+Ayam Krispi,Rabu,Pagi,Cerah,1,55
+Nugget,Jumat,Pagi,Cerah,1,41
+Burger Daging,Senin,Malam,Hujan,1,45
+Nugget,Jumat,Malam,Cerah,0,48
+Nugget,Sabtu,Pagi,Hujan,0,34
+Burger Daging,Selasa,Pagi,Hujan,1,33
+Kentang Goreng,Senin,Siang,Hujan,1,69
+Nugget,Minggu,Pagi,Cerah,0,39
+Kentang Goreng,Kamis,Pagi,Cerah,0,50
+Ayam Krispi,Minggu,Malam,Cerah,1,90
+Ayam Krispi,Rabu,Siang,Cerah,0,69
+Burger Daging,Rabu,Pagi,Hujan,1,37
+Kentang Goreng,Senin,Siang,Cerah,0,76
+Kentang Goreng,Senin,Malam,Cerah,1,71
+Ayam Krispi,Kamis,Siang,Cerah,0,75
+Burger Daging,Sabtu,Pagi,Hujan,1,48
+Burger Daging,Jumat,Pagi,Hujan,0,35
+Ayam Krispi,Selasa,Malam,Cerah,0,52
+Ayam Krispi,Sabtu,Pagi,Cerah,0,56

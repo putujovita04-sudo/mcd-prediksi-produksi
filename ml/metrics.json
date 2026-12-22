@@ -1,0 +1,106 @@
+{
+  "model": "RandomForestRegressor",
+  "target": "jumlah_terjual",
+  "fitur": [
+    "nama_menu",
+    "hari",
+    "shift",
+    "cuaca",
+    "ada_promo"
+  ],
+  "parameter_model": {
+    "n_estimators": 300,
+    "min_samples_leaf": 2,
+    "random_state": 42,
+    "n_jobs": -1
+  },
+  "jumlah_data_total": 200,
+  "jumlah_data_latih": 160,
+  "jumlah_data_uji": 40,
+  "mae": 5.5098,
+  "r2": 0.8504,
+  "rmse": 6.9074,
+  "contoh_prediksi": [
+    {
+      "nama_menu": "Burger Daging",
+      "hari": "Senin",
+      "shift": "Siang",
+      "cuaca": "Cerah",
+      "ada_promo": 1,
+      "aktual": 76,
+      "prediksi": 76.31,
+      "selisih": 0.31
+    },
+    {
+      "nama_menu": "Nugget",
+      "hari": "Minggu",
+      "shift": "Malam",
+      "cuaca": "Cerah",
+      "ada_promo": 0,
+      "aktual": 49,
+      "prediksi": 46.8,
+      "selisih": 2.2
+    },
+    {
+      "nama_menu": "Kentang Goreng",
+      "hari": "Selasa",
+      "shift": "Pagi",
+      "cuaca": "Cerah",
+      "ada_promo": 0,
+      "aktual": 45,
+      "prediksi": 53.5,
+      "selisih": 8.5
+    },
+    {
+      "nama_menu": "Ayam Krispi",
+      "hari": "Minggu",
+      "shift": "Siang",
+      "cuaca": "Cerah",
+      "ada_promo": 1,
+      "aktual": 103,
+      "prediksi": 90.44,
+      "selisih": 12.56
+    },
+    {
+      "nama_menu": "Burger Daging",
+      "hari": "Senin",
+      "shift": "Siang",
+      "cuaca": "Hujan",
+      "ada_promo": 0,
+      "aktual": 44,
+      "prediksi": 59.48,
+      "selisih": 15.48
+    },
+    {
+      "nama_menu": "Burger Daging",
+      "hari": "Kamis",
+      "shift": "Pagi",
+      "cuaca": "Cerah",
+      "ada_promo": 0,
+      "aktual": 39,
+      "prediksi": 42.56,
+      "selisih": 3.56
+    },
+    {
+      "nama_menu": "Burger Daging",
+      "hari": "Minggu",
+      "shift": "Siang",
+      "cuaca": "Cerah",
+      "ada_promo": 0,
+      "aktual": 80,
+      "prediksi": 73.79,
+      "selisih": 6.21
+    },
+    {
+      "nama_menu": "Burger Daging",
+      "hari": "Senin",
+      "shift": "Malam",
+      "cuaca": "Cerah",
+      "ada_promo": 0,
+      "aktual": 46,
+      "prediksi": 53.0,
+      "selisih": 7.0
+    }
+  ],
+  "dibuat_pada": "2026-12-22T11:52:40"
+}

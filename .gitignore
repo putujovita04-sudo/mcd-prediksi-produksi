@@ -1,0 +1,48 @@
+# Standar Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+
+# Lingkungan virtual
+venv/
+env/
+.venv/
+ENV/
+.env
+.env.*
+!.env.example
+
+# Basis data lokal SQLite (tidak diunggah ke repositori)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Cache & artefak pengujian / build
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+
+# Notebook & Streamlit
+.ipynb_checkpoints/
+.streamlit/secrets.toml
+
+# Berkas sistem operasi & editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
