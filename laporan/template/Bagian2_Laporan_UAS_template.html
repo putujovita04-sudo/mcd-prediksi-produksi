@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Bagian 2 — Laporan Proyek UAS</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #E5E7EB; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #1F2937; }
+  .page {
+    width: 210mm; height: 296.8mm; background: #FFFFFF; position: relative;
+    padding: 14mm 20mm 12mm; display: flex; flex-direction: column; overflow: hidden;
+    margin: 0 auto; page-break-after: always; break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .kepala {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 6mm;
+    border-bottom: 2.25pt solid #DA291C; padding-bottom: 2.2mm;
+    font-size: 7.6pt; font-weight: 700; letter-spacing: 0.04em;
+  }
+  .kepala .merek { color: #DA291C; }
+  .kepala .bagian { color: #6B7280; }
+  h1 {
+    margin: 5.2mm 0 5mm; padding-bottom: 2.6mm; font-size: 19pt; line-height: 1.16;
+    font-weight: 700; color: #111827; border-bottom: 1.5pt solid #FFC72C;
+    letter-spacing: -0.01em; text-wrap: balance;
+  }
+  h1 .nomor { color: #DA291C; }
+  .kotak {
+    height: 128mm; width: 100%; border: 1pt dashed #CBD5E1; background: #FAFAFB;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    color: #374151; font-size: 11pt; font-weight: 700; letter-spacing: 0.01em;
+    padding: 6mm; flex: 0 0 auto;
+  }
+  .poin { list-style: none; margin: 7mm 0 0; padding: 0; }
+  .poin li {
+    display: flex; gap: 2.4mm; align-items: flex-start; font-size: 10.8pt;
+    line-height: 1.5; margin-bottom: 3.8mm; color: #1F2937;
+  }
+  .poin li:last-child { margin-bottom: 0; }
+  .poin .titik {
+    flex: 0 0 2.1mm; width: 2.1mm; height: 2.1mm; border-radius: 50%;
+    background: #DA291C; margin-top: 1.55mm;
+  }
+  .poin strong { color: #111827; font-weight: 700; }
+  .kaki {
+    margin-top: auto; border-top: 0.75pt solid #E5E7EB; padding-top: 2.4mm;
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 7.6pt; color: #6B7280;
+  }
+  .kaki .halaman { font-weight: 700; color: #6B7280; }
+  .kaki .halaman strong { color: #DA291C; }
+  @media screen {
+    .page { margin: 8mm auto; box-shadow: 0 4px 18px rgba(17, 24, 39, 0.12); }
+  }
+  @media print {
+    html, body { background: #FFFFFF; }
+    .page { margin: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <header class="kepala">
+    <span class="merek">McDonald's &middot; LAPORAN PROYEK UAS</span>
+    <span class="bagian">BAGIAN 2 &mdash; DOKUMENTASI ANTARMUKA APLIKASI</span>
+  </header>
+  <h1><span class="nomor">Halaman 1</span> &mdash; Login Pengguna</h1>
+  <div class="kotak">[TEMPATKAN SCREENSHOT: 01-halaman-login.png]</div>
+  <ul class="poin">
+    <li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Fungsi Halaman:</strong> Menyediakan pintu masuk yang aman ke aplikasi melalui form email dan kata sandi, dilengkapi informasi akun demo sebagai referensi.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Peran yang Mengakses:</strong> Semua Pengguna (Staf Dapur dan Manajer Gerai).</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Cara Penggunaan:</strong> 1) Isi kolom Email dan Kata Sandi dengan akun terdaftar. 2) Klik tombol Masuk. 3) Aplikasi memeriksa kredensial ke tabel users lalu mengarahkan pengguna ke menu sesuai peran.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Kaitan dengan Masalah Bisnis:</strong> Menjaga keamanan akses terhadap data penjualan, menu, dan hasil prediksi; hanya pengguna berwenang yang dapat mencatat atau mengubah data operasional gerai.</span></li>
+  </ul>
+  <footer class="kaki">
+    <span>Sistem Prediksi Produksi &amp; Pengurangan Sisa Makanan McDonald's</span>
+    <span class="halaman">Halaman <strong>1</strong> dari 10</span>
+  </footer>
+</section>
+<section class="page">
+  <header class="kepala">
+    <span class="merek">McDonald's &middot; LAPORAN PROYEK UAS</span>
+    <span class="bagian">BAGIAN 2 &mdash; DOKUMENTASI ANTARMUKA APLIKASI</span>
+  </header>
+  <h1><span class="nomor">Halaman 2</span> &mdash; Validasi Login Gagal / Kredensial Salah</h1>
+  <div class="kotak">[TEMPATKAN SCREENSHOT: 02-login-kredensial-salah.png]</div>
+  <ul class="poin">
+    <li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Fungsi Halaman:</strong> Menampilkan pesan kesalahan yang jelas ketika email atau kata sandi salah maupun kosong, sekaligus menolak akses ke dalam aplikasi.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Peran yang Mengakses:</strong> Semua Pengguna (Staf Dapur dan Manajer Gerai).</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Cara Penggunaan:</strong> 1) Masukkan email terdaftar dengan kata sandi yang salah. 2) Klik tombol Masuk. 3) Pesan “Email atau kata sandi salah” muncul dan pengguna tetap berada di halaman login untuk mencoba lagi.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Kaitan dengan Masalah Bisnis:</strong> Mencegah akses tidak sah ke data sensitif serta memastikan hanya staf dan manajer terverifikasi yang dapat mengubah catatan shift, menu, atau parameter produksi.</span></li>
+  </ul>
+  <footer class="kaki">
+    <span>Sistem Prediksi Produksi &amp; Pengurangan Sisa Makanan McDonald's</span>
+    <span class="halaman">Halaman <strong>2</strong> dari 10</span>
+  </footer>
+</section>
+<section class="page">
+  <header class="kepala">
+    <span class="merek">McDonald's &middot; LAPORAN PROYEK UAS</span>
+    <span class="bagian">BAGIAN 2 &mdash; DOKUMENTASI ANTARMUKA APLIKASI</span>
+  </header>
+  <h1><span class="nomor">Halaman 3</span> &mdash; Form Pencatatan Penjualan &amp; Sisa Makanan — Staf Dapur</h1>
+  <div class="kotak">[TEMPATKAN SCREENSHOT: 03-staf-form-pencatatan.png]</div>
+  <ul class="poin">
+    <li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Fungsi Halaman:</strong> Mencatat hasil penjualan per shift untuk setiap menu, meliputi tanggal, waktu shift, cuaca, status promo, jumlah dimasak, dan jumlah terjual; sistem otomatis menghitung sisa porsi, estimasi kerugian rupiah, serta menampilkan tiket Target Masak AI.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Peran yang Mengakses:</strong> Staf Dapur.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Cara Penggunaan:</strong> 1) Pilih tanggal, waktu shift, menu, kondisi cuaca, dan status promo. 2) Isi jumlah dimasak dan jumlah terjual; sisa porsi dan estimasi kerugian langsung terhitung. 3) Klik Simpan catatan shift untuk menyimpan ke basis data.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Kaitan dengan Masalah Bisnis:</strong> Menjadi sumber data utama pemantauan sisa makanan; nilai kerugian membantu staf menyadari dampak produksi berlebih, sedangkan catatan shift menjadi dasar KPI dan prediksi AI.</span></li>
+  </ul>
+  <footer class="kaki">
+    <span>Sistem Prediksi Produksi &amp; Pengurangan Sisa Makanan McDonald's</span>
+    <span class="halaman">Halaman <strong>3</strong> dari 10</span>
+  </footer>
+</section>
+<section class="page">
+  <header class="kepala">
+    <span class="merek">McDonald's &middot; LAPORAN PROYEK UAS</span>
+    <span class="bagian">BAGIAN 2 &mdash; DOKUMENTASI ANTARMUKA APLIKASI</span>
+  </header>
+  <h1><span class="nomor">Halaman 4</span> &mdash; Riwayat Catatan Shift — Staf Dapur</h1>
+  <div class="kotak">[TEMPATKAN SCREENSHOT: 04-staf-riwayat-catatan.png]</div>
+  <ul class="poin">
+    <li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Fungsi Halaman:</strong> Menampilkan seluruh catatan shift yang tersimpan dalam tabel lengkap dengan sisa porsi dan estimasi kerugian, menyediakan filter menu/shift, serta memungkinkan koreksi atau penghapusan catatan milik staf sendiri.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Peran yang Mengakses:</strong> Staf Dapur.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Cara Penggunaan:</strong> 1) Pilih menu Riwayat &amp; Koreksi pada sidebar. 2) Gunakan filter menu atau filter shift (atau Reset filter) untuk menelusuri catatan. 3) Untuk koreksi, pilih catatan pada bagian Koreksi catatan shift, centang konfirmasi, lalu klik Hapus catatan terpilih.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Kaitan dengan Masalah Bisnis:</strong> Menjaga akurasi data historis yang menjadi dasar analisis sisa makanan dan pelatihan model; koreksi kesalahan input mencegah keputusan produksi yang keliru.</span></li>
+  </ul>
+  <footer class="kaki">
+    <span>Sistem Prediksi Produksi &amp; Pengurangan Sisa Makanan McDonald's</span>
+    <span class="halaman">Halaman <strong>4</strong> dari 10</span>
+  </footer>
+</section>
+<section class="page">
+  <header class="kepala">
+    <span class="merek">McDonald's &middot; LAPORAN PROYEK UAS</span>
+    <span class="bagian">BAGIAN 2 &mdash; DOKUMENTASI ANTARMUKA APLIKASI</span>
+  </header>
+  <h1><span class="nomor">Halaman 5</span> &mdash; Prediksi Jumlah Produksi AI &amp; Rekomendasi Aksi — Manajer Gerai</h1>
+  <div class="kotak">[TEMPATKAN SCREENSHOT: 05-manajer-prediksi-ai.png]</div>
+  <ul class="poin">
+    <li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Fungsi Halaman:</strong> Mensimulasikan permintaan penjualan berdasarkan menu, hari, shift, cuaca, dan status promo, lalu menampilkan target masak optimal (prediksi + cadangan aman 10%), tingkat risiko sisa, dan saran tindakan.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Peran yang Mengakses:</strong> Manajer Gerai.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Cara Penggunaan:</strong> 1) Pilih parameter shift, misalnya menu Burger Daging, hari Sabtu, shift Siang, cuaca Cerah, dan Ada promo. 2) Klik Hitung target masak. 3) Baca tiket hasil: contoh output 99 porsi (prediksi terjual 90 porsi + cadangan aman 9 porsi), risiko Rendah, dan saran tindakan agar produksi sesuai permintaan.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Kaitan dengan Masalah Bisnis:</strong> Membantu manajer menentukan jumlah produksi sebelum shift dimulai sehingga risiko kehabisan stok saat ramai dan sisa makanan saat permintaan turun dapat ditekan secara terukur.</span></li>
+  </ul>
+  <footer class="kaki">
+    <span>Sistem Prediksi Produksi &amp; Pengurangan Sisa Makanan McDonald's</span>
+    <span class="halaman">Halaman <strong>5</strong> dari 10</span>
+  </footer>
+</section>
+<section class="page">
+  <header class="kepala">
+    <span class="merek">McDonald's &middot; LAPORAN PROYEK UAS</span>
+    <span class="bagian">BAGIAN 2 &mdash; DOKUMENTASI ANTARMUKA APLIKASI</span>
+  </header>
+  <h1><span class="nomor">Halaman 6</span> &mdash; Dasbor Ringkasan KPI Bisnis — Manajer Gerai</h1>
+  <div class="kotak">[TEMPATKAN SCREENSHOT: 06-manajer-dasbor-kpi.png]</div>
+  <ul class="poin">
+    <li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Fungsi Halaman:</strong> Merangkum kondisi operasional gerai dalam tiga kartu KPI sejajar, yaitu total sisa porsi, estimasi kerugian rupiah, dan menu paling boros beserta kontribusi kerugiannya.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Peran yang Mengakses:</strong> Manajer Gerai.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Cara Penggunaan:</strong> 1) Pilih Dasbor pada sidebar. 2) Amati ketiga kartu KPI, misalnya total sisa 124 porsi dan estimasi kerugian Rp 965.000. 3) Gunakan informasi menu paling boros sebagai prioritas evaluasi produksi dan promo.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Kaitan dengan Masalah Bisnis:</strong> Mengubah data penjualan menjadi indikator kerugian yang nyata sehingga manajemen dapat memprioritaskan upaya pengurangan sisa makanan dan efisiensi biaya bahan.</span></li>
+  </ul>
+  <footer class="kaki">
+    <span>Sistem Prediksi Produksi &amp; Pengurangan Sisa Makanan McDonald's</span>
+    <span class="halaman">Halaman <strong>6</strong> dari 10</span>
+  </footer>
+</section>
+<section class="page">
+  <header class="kepala">
+    <span class="merek">McDonald's &middot; LAPORAN PROYEK UAS</span>
+    <span class="bagian">BAGIAN 2 &mdash; DOKUMENTASI ANTARMUKA APLIKASI</span>
+  </header>
+  <h1><span class="nomor">Halaman 7</span> &mdash; Grafik Perbandingan Jumlah Dimasak vs Terjual — Manajer Gerai</h1>
+  <div class="kotak">[TEMPATKAN SCREENSHOT: 07-manajer-dasbor-grafik.png]</div>
+  <ul class="poin">
+    <li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Fungsi Halaman:</strong> Menyajikan grafik batang jumlah dimasak vs terjual per menu serta grafik sisa makanan per menu yang diurutkan dari sisa terbanyak untuk memudahkan perbandingan.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Peran yang Mengakses:</strong> Manajer Gerai.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Cara Penggunaan:</strong> 1) Buka menu Dasbor. 2) Gulir ke bagian Perbandingan produksi &amp; sisa makanan. 3) Bandingkan batang merah (dimasak) dan abu gelap (terjual), lalu perhatikan sorotan kuning pada menu paling boros; arahkan kursor untuk melihat detail porsi.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Kaitan dengan Masalah Bisnis:</strong> Memperlihatkan menu dengan selisih produksi dan penjualan terbesar sehingga intervensi porsi, promo, atau jadwal masak dapat diarahkan tepat sasaran untuk menekan sisa makanan.</span></li>
+  </ul>
+  <footer class="kaki">
+    <span>Sistem Prediksi Produksi &amp; Pengurangan Sisa Makanan McDonald's</span>
+    <span class="halaman">Halaman <strong>7</strong> dari 10</span>
+  </footer>
+</section>
+<section class="page">
+  <header class="kepala">
+    <span class="merek">McDonald's &middot; LAPORAN PROYEK UAS</span>
+    <span class="bagian">BAGIAN 2 &mdash; DOKUMENTASI ANTARMUKA APLIKASI</span>
+  </header>
+  <h1><span class="nomor">Halaman 8</span> &mdash; Evaluasi Model AI (MAE, R², &amp; Aktual vs Prediksi) — Manajer Gerai</h1>
+  <div class="kotak">[TEMPATKAN SCREENSHOT: 08-manajer-evaluasi-ai.png]</div>
+  <ul class="poin">
+    <li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Fungsi Halaman:</strong> Menampilkan metrik akurasi model RandomForestRegressor, yaitu MAE = [Nilai MAE] porsi, R² = [Nilai R²], dan RMSE, serta tabel dan grafik perbandingan penjualan aktual vs prediksi.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Peran yang Mengakses:</strong> Manajer Gerai.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Cara Penggunaan:</strong> 1) Pilih Evaluasi Model AI pada sidebar. 2) Catat nilai MAE = [Nilai MAE] dan R² = [Nilai R²] dari kartu metrik. 3) Bandingkan kolom Aktual dan Prediksi beserta grafiknya untuk menilai keandalan hasil prediksi.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Kaitan dengan Masalah Bisnis:</strong> Menunjukkan tingkat akurasi prediksi AI — semakin kecil MAE dan semakin dekat R² ke 1 semakin baik — sehingga keputusan produksi berbasis model dapat dipertanggungjawabkan dan batas keandalannya dipahami.</span></li>
+  </ul>
+  <footer class="kaki">
+    <span>Sistem Prediksi Produksi &amp; Pengurangan Sisa Makanan McDonald's</span>
+    <span class="halaman">Halaman <strong>8</strong> dari 10</span>
+  </footer>
+</section>
+<section class="page">
+  <header class="kepala">
+    <span class="merek">McDonald's &middot; LAPORAN PROYEK UAS</span>
+    <span class="bagian">BAGIAN 2 &mdash; DOKUMENTASI ANTARMUKA APLIKASI</span>
+  </header>
+  <h1><span class="nomor">Halaman 9</span> &mdash; Kelola Data Menu &amp; Biaya Bahan / CRUD — Manajer Gerai</h1>
+  <div class="kotak">[TEMPATKAN SCREENSHOT: 09-manajer-kelola-menu.png]</div>
+  <ul class="poin">
+    <li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Fungsi Halaman:</strong> Mengelola data menu beserta biaya bahan per porsi dan harga jual melalui fitur tambah, lihat, ubah, dan hapus (CRUD), termasuk perhitungan margin serta validasi harga jual lebih besar daripada biaya.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Peran yang Mengakses:</strong> Manajer Gerai.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Cara Penggunaan:</strong> 1) Pilih Kelola Menu pada sidebar. 2) Isi form Menu baru lalu klik Tambahkan menu. 3) Gunakan Perbarui menu untuk mengubah data, atau pilih menu pada Hapus menu, centang konfirmasi, lalu klik tombol hapus.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Kaitan dengan Masalah Bisnis:</strong> Biaya bahan yang akurat menghasilkan estimasi kerugian yang akurat, sedangkan data menu yang mutakhir mendukung analisis sisa makanan, perhitungan margin, dan penyesuaian produksi.</span></li>
+  </ul>
+  <footer class="kaki">
+    <span>Sistem Prediksi Produksi &amp; Pengurangan Sisa Makanan McDonald's</span>
+    <span class="halaman">Halaman <strong>9</strong> dari 10</span>
+  </footer>
+</section>
+<section class="page">
+  <header class="kepala">
+    <span class="merek">McDonald's &middot; LAPORAN PROYEK UAS</span>
+    <span class="bagian">BAGIAN 2 &mdash; DOKUMENTASI ANTARMUKA APLIKASI</span>
+  </header>
+  <h1><span class="nomor">Halaman 10</span> &mdash; Tampilan Tambahan / Aplikasi Online Live Streamlit</h1>
+  <div class="kotak">[TEMPATKAN SCREENSHOT: 10-aplikasi-live-streamlit.png]</div>
+  <ul class="poin">
+    <li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Fungsi Halaman:</strong> Menunjukkan aplikasi yang dijalankan secara daring melalui layanan Streamlit Community Cloud sehingga dapat diakses oleh dosen atau penguji tanpa instalasi lokal.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Peran yang Mengakses:</strong> Semua Pengguna (Staf Dapur dan Manajer Gerai).</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Cara Penggunaan:</strong> 1) Buka tautan aplikasi live Streamlit yang telah di-deploy. 2) Masuk menggunakan akun demo sesuai peran. 3) Gunakan menu di sidebar untuk mencoba pencatatan shift, prediksi AI, dasbor, kelola menu, atau evaluasi model.</span></li><li><span class="titik" aria-hidden="true"></span><span class="isi"><strong>Kaitan dengan Masalah Bisnis:</strong> Memudahkan verifikasi dan presentasi hasil UAS; aplikasi prediksi produksi dapat diakses secara online untuk mendukung keputusan pengurangan sisa makanan dan pencegahan kehabisan stok di gerai.</span></li>
+  </ul>
+  <footer class="kaki">
+    <span>Sistem Prediksi Produksi &amp; Pengurangan Sisa Makanan McDonald's</span>
+    <span class="halaman">Halaman <strong>10</strong> dari 10</span>
+  </footer>
+</section>
+</body>
+</html>
